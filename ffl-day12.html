@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Fast French Lab · Jour 12 · Les Connecteurs & La Narration</title>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Work+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F5F7FF;--bg2:#FFFFFF;--bg3:#EBF0FF;--bg4:#E0E9FF;
+  --bl:#2C6BAD;--bl2:#4A8FD4;--blb:rgba(44,107,173,.12);--blb2:rgba(44,107,173,.06);
+  --mg:#B5265A;--mg2:#D44A7F;--mgb:rgba(181,38,90,.12);--mgb2:rgba(181,38,90,.06);
+  --am:#C07000;--am2:#E08A1A;--amb:rgba(192,112,0,.12);--amb2:rgba(192,112,0,.06);
+  --gn:#1A7A50;--gnb:rgba(26,122,80,.12);
+  --txt:#0C1A28;--txt2:#1A2E44;--mut:#4A6584;
+  --bdr:rgba(44,107,173,.2);--bdr2:rgba(44,107,173,.13);
+  --sh:0 4px 22px rgba(44,107,173,.1);--sh2:0 2px 10px rgba(0,0,0,.05);
+  --r:16px;--rsm:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;font-size:16px;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Josefin Sans',sans-serif;letter-spacing:.5px}
+.fr{font-family:'Libre Baskerville',serif}
+
+/* WELCOME */
+#wModal{position:fixed;inset:0;z-index:3000;background:linear-gradient(135deg,#EBF0FF 0%,#F5E8F5 60%,#FFF8ED 100%);display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
+.wCard{background:var(--bg2);border-radius:22px;padding:28px 22px 24px;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(44,107,173,.16);border:1.5px solid var(--bdr2)}
+.wBadge{display:inline-flex;align-items:center;gap:4px;background:var(--mgb);color:var(--mg);border:1px solid rgba(181,38,90,.28);border-radius:50px;padding:3px 13px;font-size:.61rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-family:'Josefin Sans',sans-serif;margin-bottom:9px}
+.wLogo{font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:2px;text-align:center;color:var(--txt)}.wLogo em{color:var(--mg);font-style:normal}
+.wSub{font-size:.77rem;color:var(--mut);text-align:center;margin-bottom:16px;line-height:1.65}
+.wFg{margin-bottom:11px}.wFg label{display:block;font-size:.69rem;font-weight:700;margin-bottom:4px;color:var(--txt2);text-transform:uppercase;letter-spacing:.7px}
+.wFg input{width:100%;padding:11px 13px;background:var(--bg3);border:1.5px solid var(--bdr2);border-radius:10px;font-size:.9rem;outline:none;color:var(--txt);font-family:'Work Sans',sans-serif;transition:border-color .2s}
+.wFg input:focus{border-color:var(--bl)}.wFg input.werr{border-color:#C0392B}
+.wErr{font-size:.69rem;color:#C0392B;margin-top:3px;display:none;font-weight:700}
+.moodRow{display:flex;gap:6px;justify-content:center;margin:6px 0 3px}
+.moodBtn{font-size:1.4rem;padding:7px;border:2px solid var(--bdr2);border-radius:9px;background:var(--bg3);cursor:pointer;transition:all .18s;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+.moodBtn.sel{border-color:var(--mg);background:var(--mgb);transform:scale(1.1)}
+.wBtn{width:100%;padding:14px;background:linear-gradient(135deg,var(--mg),#7A1040);color:#fff;border:none;border-radius:50px;font-family:'Josefin Sans',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;margin-top:9px;letter-spacing:.5px;transition:opacity .2s;box-shadow:0 5px 22px rgba(181,38,90,.35)}
+.wBtn:hover{opacity:.88}
+
+/* HEADER */
+.hdr{background:rgba(245,247,255,.96);border-bottom:1px solid var(--bdr2);padding:10px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;backdrop-filter:blur(14px)}
+.logo{font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:2px;color:var(--txt)}.logo em{color:var(--mg);font-style:normal}
+.dayPill{background:linear-gradient(135deg,var(--bl),#1A4A7A);color:#fff;border-radius:50px;padding:4px 14px;font-size:.7rem;font-weight:700;font-family:'Josefin Sans',sans-serif;letter-spacing:.5px}
+
+/* PROGRESS */
+.progWrap{padding:6px 14px 5px;background:rgba(245,247,255,.95);border-bottom:1px solid var(--bdr2)}
+.progSegs{display:flex;gap:3px}.pSeg{flex:1;height:4px;border-radius:99px;background:var(--bdr2);transition:background .4s}
+.pSeg.done{background:var(--bl)}.pSeg.active{background:var(--mg)}
+.progLbl{display:flex;justify-content:space-between;font-size:.51rem;color:var(--mut);margin-top:3px}
+
+/* LAYOUT */
+.wrap{max-width:700px;margin:0 auto;padding:14px 12px 130px}
+.dots{display:flex;gap:5px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.dot{width:32px;height:32px;border-radius:50%;background:var(--bg3);color:var(--mut);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;cursor:pointer;transition:all .22s;border:2px solid var(--bdr2)}
+.dot.active{background:var(--mg);color:#fff;border-color:var(--mg)}.dot.done{background:var(--blb);color:var(--bl);border-color:var(--bl)}
+.sec{display:none}.sec.show{display:block;animation:sUp .32s ease}
+@keyframes sUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:var(--bg2);border-radius:var(--r);padding:18px;margin-bottom:14px;border:1px solid var(--bdr2);box-shadow:var(--sh)}
+.cardHdr{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid var(--bdr2);margin-bottom:15px}
+.cardIco{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.cardIco.bl{background:var(--blb);border:1px solid var(--bdr2)}.cardIco.mg{background:var(--mgb);border:1px solid rgba(181,38,90,.2)}.cardIco.am{background:var(--amb);border:1px solid rgba(192,112,0,.2)}
+.cardTitle{font-size:.96rem;font-weight:700;color:var(--txt)}.cardSub{font-size:.69rem;color:var(--mut);margin-top:2px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:50px;padding:3px 12px;font-size:.61rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:11px;font-family:'Josefin Sans',sans-serif}
+.bBl{background:var(--blb);color:var(--bl);border:1px solid rgba(44,107,173,.28)}
+.bMg{background:var(--mgb);color:var(--mg);border:1px solid rgba(181,38,90,.28)}
+.bAm{background:var(--amb);color:var(--am);border:1px solid rgba(192,112,0,.28)}
+.bGn{background:var(--gnb);color:var(--gn);border:1px solid rgba(26,122,80,.28)}
+
+/* BANNERS */
+.tcf{background:linear-gradient(135deg,#FFF9EE,#FFF4DC);border:1px solid rgba(192,112,0,.3);border-radius:var(--rsm);padding:9px 13px;margin-bottom:13px;font-size:.78rem;color:#7A4A00;line-height:1.65;font-weight:600}
+.coach{background:linear-gradient(135deg,#F0F4FF,#E8EEFF);border:1.5px solid var(--bdr2);border-radius:var(--r);padding:14px;margin-bottom:13px;display:flex;gap:11px;align-items:flex-start}
+.coachAv{font-size:1.9rem;flex-shrink:0;margin-top:1px}
+.coachName{font-size:.59rem;font-weight:700;color:var(--mg);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:3px;font-family:'Josefin Sans',sans-serif}
+.coachTxt{font-size:.82rem;color:var(--txt2);line-height:1.65}.coachTxt strong{color:var(--txt)}
+.infoBox{background:var(--bg3);border:1px solid var(--bdr2);border-radius:var(--rsm);padding:9px 12px;margin-bottom:12px;font-size:.8rem;color:var(--mut);line-height:1.6}.infoBox strong{color:var(--txt)}
+
+/* PROFESSIONAL CARDS */
+.profGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:440px){.profGrid{grid-template-columns:1fr}}
+.profCard{background:var(--bg2);border:1.5px solid var(--bdr2);border-radius:var(--r);padding:14px;box-shadow:var(--sh2);position:relative;overflow:hidden}
+.profCard::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.profCard.bl::before{background:linear-gradient(90deg,var(--bl),var(--bl2))}
+.profCard.mg::before{background:linear-gradient(90deg,var(--mg),var(--mg2))}
+.profCard.am::before{background:linear-gradient(90deg,var(--am),var(--am2))}
+.profCard.gn::before{background:linear-gradient(90deg,var(--gn),#2FAA6A)}
+.profCard.pu::before{background:linear-gradient(90deg,#6B2FA0,#9B59B6)}
+.profName{font-family:'Josefin Sans',sans-serif;font-size:.88rem;font-weight:700;color:var(--txt);margin-bottom:2px}
+.profRole{font-size:.67rem;color:var(--mut);margin-bottom:9px;font-weight:600;text-transform:uppercase;letter-spacing:.7px}
+.profTxt{font-size:.81rem;color:var(--txt2);line-height:1.75;font-family:'Libre Baskerville',serif}
+.profTxt strong{color:var(--bl)}
+
+/* CHUNK CARDS */
+.chunkGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px}
+@media(max-width:440px){.chunkGrid{grid-template-columns:1fr}}
+.chunkCard{background:var(--bg2);border:2px solid var(--bdr2);border-radius:var(--r);padding:14px;text-align:center;cursor:pointer;transition:all .2s;box-shadow:var(--sh2)}
+.chunkCard:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.chunkCard.bl{border-top-color:var(--bl)}.chunkCard.mg{border-top-color:var(--mg)}.chunkCard.am{border-top-color:var(--am)}.chunkCard.gn{border-top-color:var(--gn)}
+.chunkFr{font-size:1.2rem;font-weight:700;color:var(--bl);font-family:'Josefin Sans',sans-serif;margin-bottom:3px}
+.chunkEn{font-size:.72rem;color:var(--mut);filter:blur(3.5px);transition:filter .25s;cursor:pointer;margin-bottom:6px}
+.chunkEn.rev{filter:none}
+.chunkEx{font-size:.77rem;color:var(--txt2);font-family:'Libre Baskerville',serif;font-style:italic;line-height:1.55;text-align:left;margin-top:7px;padding-top:7px;border-top:1px solid var(--bdr2);display:none}
+.chunkCard.open .chunkEx{display:block}
+.revToggle{font-size:.61rem;color:var(--mg);cursor:pointer;font-weight:700;display:block}
+
+/* STEP CARDS */
+.stepsWrap{background:var(--bg3);border:1.5px solid var(--bdr2);border-radius:var(--r);padding:15px;margin-bottom:13px}
+.stepRow{display:flex;gap:11px;align-items:flex-start;margin-bottom:11px;padding-bottom:11px;border-bottom:1px solid var(--bdr2)}
+.stepRow:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.stepNum{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--mg),#7A1040);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;flex-shrink:0;font-family:'Josefin Sans',sans-serif}
+.stepFr{font-size:.87rem;color:var(--txt);font-family:'Libre Baskerville',serif;line-height:1.55;margin-bottom:3px}
+.stepEn{font-size:.72rem;color:var(--mut);filter:blur(3.5px);transition:filter .25s;cursor:pointer}.stepEn.show{filter:none}
+.stepConn{font-size:.67rem;font-weight:700;color:var(--bl);text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px;font-family:'Josefin Sans',sans-serif}
+
+/* STORY BOX */
+.storyBox{background:linear-gradient(160deg,#FFFFF8,#F8FFFC);border:1.5px solid rgba(26,122,80,.2);border-radius:var(--r);padding:16px;margin-bottom:13px}
+.storyLbl{font-size:.59rem;font-weight:700;color:var(--gn);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:9px;font-family:'Josefin Sans',sans-serif}
+.storyTxt{font-size:.87rem;color:var(--txt);line-height:2.1;font-family:'Libre Baskerville',serif}
+.storyTxt strong{color:var(--mg)}
+
+/* VOCAB FLOATERS */
+.vf{cursor:pointer;color:var(--bl);font-weight:700;border-bottom:1.5px dashed rgba(44,107,173,.4);position:relative}
+.vfT{display:none;position:absolute;bottom:130%;left:50%;transform:translateX(-50%);background:var(--bg2);border:1.5px solid var(--bdr2);border-radius:var(--rsm);padding:9px 12px;min-width:195px;font-size:.74rem;z-index:999;box-shadow:var(--sh);line-height:1.6;font-style:normal;color:var(--txt);white-space:normal}
+.vfT::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--bg2)}
+.vf:hover .vfT,.vf:focus .vfT{display:block}
+.vfEn{font-weight:700;color:var(--bl)}.vfIpa{color:var(--mut);font-size:.68rem}.vfEx{margin-top:3px;font-style:italic;color:var(--mut);font-size:.71rem}
+
+/* MCQ */
+.mcqW{background:var(--bg2);border:1.5px solid var(--bdr2);border-radius:var(--r);padding:13px;margin-bottom:11px;box-shadow:var(--sh2)}
+.mcqQ{font-size:.87rem;font-weight:600;color:var(--txt);margin-bottom:9px;line-height:1.5;font-family:'Work Sans',sans-serif}
+.mcqFrQ{font-size:.9rem;font-weight:700;color:var(--txt);font-family:'Libre Baskerville',serif;line-height:1.55;margin-bottom:2px}
+.mcqEnQ{font-size:.71rem;color:var(--mut);font-style:italic;margin-bottom:8px}
+.mcqO{border:1.5px solid var(--bdr2);border-radius:10px;padding:10px 12px;margin-bottom:6px;cursor:pointer;font-size:.83rem;transition:all .18s;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--txt);background:var(--bg3)}
+.mcqO:hover{border-color:var(--bl);background:var(--blb)}
+.mcqO.co{border-color:var(--gn)!important;background:var(--gnb)!important;color:var(--gn);font-weight:700}
+.mcqO.wo{border-color:#C0392B!important;background:rgba(192,57,43,.1)!important;color:#C0392B;font-weight:700}
+.mcqO.dis{pointer-events:none}
+.mcqFb{font-size:.76rem;margin-top:6px;padding:8px 11px;border-radius:8px;display:none;font-weight:600;line-height:1.55;color:var(--txt)}.mcqFb.show{display:block}
+
+/* GRAMMAR */
+.gram{background:linear-gradient(135deg,#F5F0FF,#EDE8FF);border:1.5px solid rgba(107,47,160,.18);border-radius:var(--r);padding:16px;margin-bottom:13px}
+.gram h3{color:#5B2FA0;margin-bottom:8px;font-size:.95rem}
+.gram p{font-size:.82rem;line-height:1.7;color:var(--txt2)}
+.gramR{background:rgba(255,255,255,.8);border-radius:var(--rsm);padding:11px 13px;margin-top:9px;font-size:.82rem;line-height:1.95;color:var(--txt);border-left:3px solid var(--mg)}
+
+/* ADVERB CARDS */
+.advGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:13px}
+@media(max-width:430px){.advGrid{grid-template-columns:repeat(2,1fr)}}
+.advCard{background:var(--bg2);border:1.5px solid var(--bdr2);border-radius:11px;padding:11px 8px;text-align:center;cursor:pointer;transition:all .2s;box-shadow:var(--sh2)}
+.advCard:hover{border-color:var(--bl);background:var(--blb);transform:translateY(-2px)}
+.advFr{font-size:.84rem;font-weight:700;color:var(--bl);font-family:'Josefin Sans',sans-serif;display:block;margin-bottom:3px}
+.advEn{font-size:.63rem;color:var(--mut);display:block;filter:blur(3.5px);transition:filter .25s;cursor:pointer}.advEn.rev{filter:none}
+.advEx{font-size:.69rem;color:var(--txt2);display:block;font-style:italic;margin-top:4px;line-height:1.4;filter:blur(3.5px);transition:filter .25s}.advEx.rev{filter:none}
+
+/* INPUTS */
+.txInp{width:100%;background:var(--bg3);border:1.5px solid var(--bdr2);border-radius:var(--rsm);padding:10px 12px;font-size:.88rem;font-family:'Work Sans',sans-serif;outline:none;transition:border-color .2s;color:var(--txt);resize:vertical;line-height:1.6}
+.txInp:focus{border-color:var(--bl)}.txInp.ok{border-color:var(--gn)}.txInp.bad{border-color:#C0392B}.txInp::placeholder{color:var(--mut)}
+.flInp{background:var(--bg3);border:1.5px solid var(--bdr2);border-radius:6px;padding:5px 10px;font-size:.85rem;font-family:'Work Sans',sans-serif;outline:none;min-width:90px;min-height:34px;vertical-align:middle;color:var(--txt);transition:border-color .2s}
+.flInp:focus{border-color:var(--bl)}.flInp.ok{border-color:var(--gn);background:var(--gnb)}.flInp.bad{border-color:#C0392B;background:rgba(192,57,43,.08)}.flInp::placeholder{color:var(--mut)}
+
+/* DICTATION */
+.dictItem{background:var(--bg2);border:1.5px solid var(--bdr2);border-radius:var(--r);padding:14px;margin-bottom:11px;box-shadow:var(--sh2)}
+.dictLvl{font-size:.59rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:7px;color:var(--bl);font-family:'Josefin Sans',sans-serif}
+.dictInp{width:100%;background:var(--bg);border:1.5px solid var(--bdr2);border-radius:var(--rsm);padding:9px 12px;font-size:.87rem;font-family:'Libre Baskerville',serif;outline:none;color:var(--txt);transition:border-color .2s}
+.dictInp:focus{border-color:var(--bl)}.dictInp.ok{border-color:var(--gn);background:var(--gnb)}.dictInp.bad{border-color:#C0392B}
+.dictInp::placeholder{color:var(--mut)}
+.dictFb{font-size:.77rem;margin-top:6px;padding:8px 11px;border-radius:8px;display:none;font-weight:600;line-height:1.6;color:var(--txt)}.dictFb.show{display:block}
+.dictReveal{background:var(--amb2);border:1px solid rgba(192,112,0,.22);border-radius:var(--rsm);padding:8px 12px;margin-top:7px;display:none;font-size:.84rem;font-family:'Libre Baskerville',serif;color:var(--txt)}.dictReveal.show{display:block}
+.dictCorr{background:var(--blb2);border:1px solid var(--bdr2);border-radius:var(--rsm);padding:8px 12px;margin-top:6px;font-size:.76rem;color:var(--txt2);line-height:1.65;display:none}.dictCorr.show{display:block}
+
+/* SEQUENCE BUILDER */
+.seqBuild{background:var(--bg3);border:1.5px solid var(--bdr2);border-radius:var(--r);padding:14px;margin-bottom:13px}
+.seqRow{display:flex;gap:8px;align-items:flex-start;margin-bottom:9px}
+.seqConn{font-family:'Josefin Sans',sans-serif;font-size:.77rem;font-weight:700;color:var(--mg);min-width:70px;margin-top:9px}
+.seqInp{flex:1;background:var(--bg2);border:1.5px solid var(--bdr2);border-radius:8px;padding:7px 11px;font-size:.85rem;font-family:'Libre Baskerville',serif;outline:none;color:var(--txt);min-height:36px;transition:border-color .2s}
+.seqInp:focus{border-color:var(--bl)}.seqInp.ok{border-color:var(--gn)}.seqInp::placeholder{color:var(--mut);font-style:italic;font-size:.8rem}
+
+/* STARTERS */
+.starterChips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.starterC{background:var(--mgb);border:1px solid rgba(181,38,90,.25);border-radius:50px;padding:5px 11px;font-size:.73rem;cursor:pointer;color:var(--mg);font-weight:600;transition:all .18s;font-family:'Libre Baskerville',serif}
+.starterC:hover{background:var(--mg);color:#fff}
+
+/* BUTTONS */
+.bBl_{background:linear-gradient(135deg,var(--bl),#1A4A7A);color:#fff;border:none;border-radius:50px;min-height:42px;padding:0 18px;font-size:.8rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .18s;font-family:'Work Sans',sans-serif;box-shadow:0 3px 14px rgba(44,107,173,.28)}
+.bBl_:hover{opacity:.87;transform:translateY(-1px)}
+.bMg_{background:linear-gradient(135deg,var(--mg),#7A1040);color:#fff;border:none;border-radius:50px;min-height:42px;padding:0 18px;font-size:.8rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .18s;font-family:'Work Sans',sans-serif;box-shadow:0 3px 14px rgba(181,38,90,.28)}
+.bMg_:hover{opacity:.87;transform:translateY(-1px)}
+.bAm_{background:linear-gradient(135deg,var(--am),#7A4500);color:#fff;border:none;border-radius:50px;min-height:40px;padding:0 16px;font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:'Work Sans',sans-serif}
+.bOut{background:transparent;color:var(--bl);border:1.5px solid rgba(44,107,173,.4);border-radius:50px;min-height:40px;padding:0 15px;font-size:.77rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .18s;font-family:'Work Sans',sans-serif}
+.bOut:hover{background:var(--blb)}
+.bRec{background:linear-gradient(135deg,#B33A2A,#8A2718);color:#fff;border:none;border-radius:50px;min-height:42px;padding:0 16px;font-size:.77rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .18s;font-family:'Work Sans',sans-serif}
+.bRec.on{animation:rp 1.1s infinite}
+@keyframes rp{0%,100%{box-shadow:0 0 0 0 rgba(179,58,42,.5)}50%{box-shadow:0 0 0 10px rgba(179,58,42,0)}}
+.bStt{background:linear-gradient(135deg,var(--mg),#7A1040);color:#fff;border:none;border-radius:50px;min-height:42px;padding:0 16px;font-size:.77rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:'Work Sans',sans-serif}
+.bStt.on{animation:sttP 1s infinite;background:linear-gradient(135deg,#B33A2A,#8A2718)}
+@keyframes sttP{0%,100%{box-shadow:0 0 0 0 rgba(179,58,42,.5)}50%{box-shadow:0 0 0 10px rgba(179,58,42,0)}}
+.bPb{background:linear-gradient(135deg,var(--bl),#1A4A7A);color:#fff;border:none;border-radius:50px;min-height:40px;padding:0 14px;font-size:.77rem;font-weight:700;cursor:pointer;display:none;align-items:center;gap:5px}
+.bPb.show{display:inline-flex}
+.redoB{background:var(--bg3);color:var(--mut);border:1px solid var(--bdr2);border-radius:50px;padding:7px 14px;font-size:.71rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .18s}
+.redoB:hover{border-color:var(--mg);color:var(--mg)}
+.audRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.navBar{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.bNxt{background:linear-gradient(135deg,var(--mg),#7A1040);color:#fff;border:none;border-radius:50px;min-height:50px;padding:0 28px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Josefin Sans',sans-serif;box-shadow:0 5px 22px rgba(181,38,90,.3);letter-spacing:.5px}
+.bNxt:hover{transform:translateY(-2px)}
+.bPrv{background:var(--bg2);color:var(--txt2);border:1.5px solid var(--bdr2);border-radius:50px;min-height:48px;padding:0 20px;font-size:.83rem;font-weight:600;cursor:pointer;transition:all .18s}
+.bPrv:hover{border-color:var(--mg);color:var(--mg)}
+
+/* SCORES */
+.scoreBox{background:var(--gnb);border:1.5px solid var(--gn);border-radius:var(--rsm);padding:13px;text-align:center;display:none;margin-top:10px}
+.scoreBox.show{display:block}.scoreN{font-size:1.9rem;font-weight:900;color:var(--gn);font-family:'Josefin Sans',sans-serif}
+.gate{background:rgba(179,58,42,.07);border:1.5px solid #C0392B;border-radius:var(--r);padding:13px;text-align:center;display:none;margin-top:10px}
+.gate.show{display:block}.gate p{color:#C0392B;font-weight:600;margin-bottom:9px;font-size:.83rem;line-height:1.5}
+
+/* COACH FB */
+.coachFb{background:linear-gradient(135deg,#F0F4FF,#E8EEFF);border:1.5px solid var(--bdr2);border-radius:var(--r);padding:14px;margin-top:12px;display:none}
+.coachFb.show{display:block}.cfbLbl{font-size:.59rem;font-weight:700;color:var(--mg);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;font-family:'Josefin Sans',sans-serif}
+.cfbTxt{font-size:.83rem;color:var(--txt2);line-height:1.7}.cfbLoad{text-align:center;color:var(--mut);font-size:.82rem;padding:8px}
+
+/* TIMER */
+#tdDisp{font-size:2.3rem;font-weight:700;color:var(--mg);font-family:'Josefin Sans',sans-serif;text-align:center;margin:8px 0}
+#tdDisp.urgent{color:#C0392B;animation:pulse .5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.wcD{font-size:.69rem;color:var(--mut);text-align:right;margin-top:4px}
+
+/* SS BOX */
+.ssBox{background:linear-gradient(135deg,#FFFCF0,#FFF8EE);border:2px solid rgba(192,112,0,.3);border-radius:var(--r);padding:16px;margin-top:13px;text-align:center;display:none}
+.ssBox.show{display:block}
+.ssTtl{font-size:.59rem;font-weight:700;color:var(--am);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;font-family:'Josefin Sans',sans-serif}
+.ssW{font-size:.84rem;color:var(--txt);line-height:1.9;font-family:'Libre Baskerville',serif;text-align:left;margin-bottom:10px}
+.ssRem{font-size:.7rem;color:var(--am);font-weight:600;background:var(--amb);padding:8px 12px;border-radius:var(--rsm)}
+
+/* CONFETTI */
+.cfB{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none}
+.cf{position:absolute;width:7px;height:7px;border-radius:2px;animation:fall 2.2s ease forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(-10px) rotate(0deg)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
+
+/* COMPLETION */
+#compSc{display:none;padding:2rem 1rem 6rem;max-width:480px;margin:0 auto;text-align:center}
+#compSc.show{display:block;animation:sUp .4s ease}
+.stGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:1rem 0}
+.stCard{background:var(--bg2);border:1.5px solid var(--bdr2);border-radius:var(--r);padding:13px;text-align:center;box-shadow:var(--sh2)}
+.stV{font-size:1.4rem;font-weight:900;color:var(--mg);font-family:'Josefin Sans',sans-serif}.stL{font-size:.69rem;color:var(--mut);margin-top:2px}
+
+/* TOAST + FLOAT */
+#toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:600;background:var(--bg2);border:1.5px solid var(--bdr2);border-radius:50px;padding:8px 18px;font-size:.75rem;font-weight:700;color:var(--txt);box-shadow:var(--sh);display:none;white-space:nowrap;max-width:90vw}
+.cfloat{position:fixed;bottom:13px;right:13px;z-index:500;display:flex;flex-direction:column;align-items:flex-end}
+.cbubble{background:var(--bg2);border-radius:14px;border:1.5px solid var(--bdr2);padding:10px 13px;max-width:215px;margin-bottom:8px;box-shadow:var(--sh);font-size:.76rem;color:var(--txt2);line-height:1.55;display:none}
+.cbubble.show{display:block;animation:sUp .28s ease}
+.cbName{font-size:.58rem;font-weight:700;color:var(--mg);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;font-family:'Josefin Sans',sans-serif}
+.cav{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--mg),#7A1040);border:3px solid var(--bg2);display:flex;align-items:center;justify-content:center;font-size:1.35rem;cursor:pointer;animation:flt 3s ease-in-out infinite;box-shadow:0 4px 18px rgba(181,38,90,.35)}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#dictFab{position:fixed;bottom:72px;right:13px;z-index:400;width:44px;height:44px;border-radius:50%;background:var(--bg2);color:var(--bl);border:1.5px solid var(--bdr2);font-size:1.05rem;cursor:pointer;box-shadow:var(--sh);display:none;align-items:center;justify-content:center;transition:all .18s}
+#dictFab:hover{border-color:var(--bl);transform:scale(1.08)}
+#dictP{position:fixed;bottom:0;left:0;right:0;z-index:600;background:var(--bg2);border-radius:22px 22px 0 0;padding:17px 15px 28px;box-shadow:0 -8px 36px rgba(44,107,173,.12);transform:translateY(100%);transition:transform .3s;max-height:72vh;overflow-y:auto;border-top:1.5px solid var(--bdr2)}
+#dictP.open{transform:translateY(0)}
+.dpH{width:34px;height:3px;background:var(--bdr2);border-radius:99px;margin:0 auto 13px}
+.dpRow{display:flex;gap:7px;margin:10px 0}
+#dpW{flex:1;padding:9px 12px;background:var(--bg3);border:1.5px solid var(--bdr2);border-radius:50px;font-size:.86rem;outline:none;color:var(--txt);font-family:'Work Sans',sans-serif}
+#dpW:focus{border-color:var(--bl)}
+#dpGo{background:linear-gradient(135deg,var(--bl),#1A4A7A);color:#fff;border:none;border-radius:50px;padding:9px 16px;font-family:'Work Sans',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer}
+#dpLks{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.dpLk{background:var(--blb);color:var(--bl);padding:7px 13px;border-radius:50px;font-size:.77rem;font-weight:700;border:1px solid var(--bdr2);cursor:pointer;transition:all .18s}
+.dpLk:hover{background:var(--bl);color:#fff}
+#dpX{position:absolute;top:13px;right:13px;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--mut)}
+</style></head><body>
+<div class="cfB" id="cfB"></div>
+
+<div id="wModal">
+<div class="wCard" style="text-align:center">
+  <div class="wBadge">🔗 Jour 12 · Connecteurs & Narration</div>
+  <div class="wLogo">FAST <em>FRENCH</em> LAB</div>
+  <p class="wSub" style="margin-top:5px">Linking words · Sequencing · Story-telling · Professional routines<br>TEF/TCF Canada · Output-focused · A0 → A1</p>
+  <div style="margin-bottom:12px">
+    <div style="font-size:.6rem;font-weight:700;color:var(--mg);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">How are you feeling today?</div>
+    <div class="moodRow" id="mSRow"><button class="moodBtn" onclick="selMood('s',this,'😩')">😩</button><button class="moodBtn" onclick="selMood('s',this,'😐')">😐</button><button class="moodBtn" onclick="selMood('s',this,'🙂')">🙂</button><button class="moodBtn" onclick="selMood('s',this,'😄')">😄</button><button class="moodBtn" onclick="selMood('s',this,'🔥')">🔥</button></div>
+  </div>
+  <div class="wFg"><label>Your Full Name</label><input type="text" id="wName" placeholder="Ex: Amara Diallo" autocomplete="name"><p class="wErr" id="wNE">Please enter your name.</p></div>
+  <div class="wFg"><label>Email Address</label><input type="email" id="wEmail" placeholder="Ex: amara@email.com" autocomplete="email"><p class="wErr" id="wEE">Please enter a valid email.</p></div>
+  <button class="wBtn" onclick="startLesson()">🔗 Start Day 12 · Commencer !</button>
+</div>
+</div>
+<div id="toast"></div>
+<div class="hdr"><div class="logo">FAST <em>FRENCH</em> LAB</div><div class="dayPill">🔗 JOUR 12</div></div>
+<div class="progWrap">
+  <div class="progSegs" id="pSegs"></div>
+  <div class="progLbl"><span>Professions</span><span>Linking Words</span><span>Instructions</span><span>Adverbs</span><span>Story</span><span>Dictation</span><span>Writing + Quiz</span></div>
+</div>
+
+<div class="wrap">
+<div class="dots" id="dotsW"></div>
+
+<!-- ══════════ SEC 1 — PROFESSIONAL ROUTINES ══════════ -->
+<div class="sec show" id="sec1">
+<div class="card">
+  <div class="cardHdr"><div class="cardIco mg">🧑‍⚕️</div><div><div class="cardTitle">Part 1 — Cinq professionnels, cinq routines</div><div class="cardSub">New vocabulary through real professions · Listen · Repeat · TEF-style description</div></div></div>
+  <div class="tcf">📌 <strong>TEF/TCF Canada:</strong> The oral production and written expression tasks often ask you to <strong>describe someone's routine or profession</strong>. These 5 professionals give you new vocabulary AND model the kind of structured French sentences examiners want to hear. · <em>Décris la routine de quelqu'un — c'est un thème classique du TEF.</em></div>
+  <div class="coach"><div class="coachAv">👩🏾‍🏫</div><div><div class="coachName">Coach Linda</div><div class="coachTxt">"Meet 5 professionals — each with a unique daily routine and new vocabulary. Read their story, <strong>hover the blue words</strong> to see meanings, press 🔊 to listen, then record yourself retelling it. The English for each routine is hidden — reveal it when you're ready. <strong>Noticing the linking words (d'abord, ensuite, puis, parce que, mais...) is today's secret mission!</strong>"</div></div></div>
+  <div class="profGrid" id="profCards"></div>
+  <div class="badge bMg" style="margin-top:4px">📝 Profession Comprehension Quiz</div>
+  <div id="profQuiz"></div>
+  <div class="audRow"><button class="bBl_" onclick="checkProfQuiz()">✅ Check</button><button class="redoB" onclick="resetProfQuiz()">🔄 Try Again</button></div>
+  <div class="scoreBox" id="profScore"><div class="scoreN" id="profScoreN">0/5</div><p style="font-size:.77rem;color:var(--gn);margin-top:4px;font-weight:600">Professions Quiz</p></div>
+</div>
+<div class="navBar"><div></div><button class="bNxt" onclick="goSec(2)">Linking Words →</button></div>
+</div>
+
+<!-- ══════════ SEC 2 — LINKING WORDS / CHUNKING ══════════ -->
+<div class="sec" id="sec2">
+<div class="card">
+  <div class="cardHdr"><div class="cardIco bl">🔗</div><div><div class="cardTitle">Part 2 — Les connecteurs logiques · Linking Words</div><div class="cardSub">Chunks · Mais · Parce que · D'abord → enfin · Sequencing tools</div></div></div>
+  <div class="tcf">📌 <strong>TEF/TCF Canada:</strong> Examiners award points specifically for <strong>discourse connectors</strong> — using linking words correctly and naturally. A student who says "Je mange. Je pars." scores lower than one who says "Je mange, <em>puis</em> je pars <em>parce que</em> je suis en retard." Master these chunks and you instantly sound more fluent!</div>
+  <div class="coach"><div class="coachAv">👩🏾‍🏫</div><div><div class="coachName">Coach Linda</div><div class="coachTxt">"Today's KEY skill: <strong>chunking</strong> — learning expressions as complete units, not word by word. These linking word chunks are the glue of French storytelling. Click each card to expand it. English is hidden — click 🇬🇧 to reveal. Then press 🔊 to hear the example and 🎤 to repeat it. <strong>Own each chunk before moving on!</strong>"</div></div></div>
+
+  <div class="badge bBl">⏩ Sequence connectors · Connecteurs de séquence</div>
+  <div class="chunkGrid" id="seqChunks"></div>
+
+  <div class="badge bMg" style="margin-top:4px">↔️ Contrast & Cause · Contraste et cause</div>
+  <div class="chunkGrid" id="logicChunks"></div>
+
+  <div class="badge bAm" style="margin-top:4px">➕ Additional connectors · Autres connecteurs</div>
+  <div class="chunkGrid" id="addChunks"></div>
+
+  <!-- CHUNK PRACTICE -->
+  <div class="badge bBl" style="margin-top:14px">🎯 Chunk Practice — Choose the right connector</div>
+  <div id="chunkQuiz"></div>
+  <div class="audRow"><button class="bBl_" onclick="checkChunkQuiz()">✅ Check</button><button class="redoB" onclick="resetChunkQuiz()">🔄 Redo</button></div>
+  <div class="scoreBox" id="cqScore"><div class="scoreN" id="cqScoreN">0/6</div><p style="font-size:.77rem;color:var(--gn);margin-top:4px;font-weight:600">Connector Score</p></div>
+
+  <!-- PRONUNCIATION MIRROR -->
+  <div class="badge bMg" style="margin-top:14px">🪞 Speaking Mirror — Hear & Repeat</div>
+  <div class="infoBox">Press 🔊 to hear each chunk sentence spoken in French. Then press 🎤 to record yourself. Press ▶️ to compare. Remember: linking words should flow naturally — don't pause before <em>mais</em> or <em>parce que</em>!</div>
+  <div id="mirrorSents"></div>
+</div>
+<div class="navBar"><button class="bPrv" onclick="goSec(1)">← Back</button><button class="bNxt" onclick="goSec(3)">Instructions →</button></div>
+</div>
+
+<!-- ══════════ SEC 3 — STEP-BY-STEP INSTRUCTIONS ══════════ -->
+<div class="sec" id="sec3">
+<div class="card">
+  <div class="cardHdr"><div class="cardIco am">📋</div><div><div class="cardTitle">Part 3 — Instructions étape par étape</div><div class="cardSub">Step-by-step sequences · D'abord / Ensuite / Puis / Enfin</div></div></div>
+  <div class="tcf">📌 <strong>TEF/TCF Canada Reading:</strong> Procedural texts (instructions, recipes, directions) appear regularly in TEF/TCF reading comprehension. Learning to follow AND produce step-by-step sequences in French is a high-value skill for both the written and oral tasks.</div>
+  <div class="infoBox">🇬🇧 English is hidden for each step — click <strong>🇬🇧 Show English</strong> to reveal. Try to understand the French first! Notice how each step begins with a <strong style="color:var(--mg)">sequence connector</strong> in blue.</div>
+
+  <div id="instrSections"></div>
+
+  <!-- SEQUENCE ORDERING ACTIVITY -->
+  <div class="badge bAm" style="margin-top:14px">🔀 Reorder the steps! — Remets les étapes dans l'ordre</div>
+  <div class="infoBox"><strong>Read the jumbled steps below. Type the correct order (1 to 5) in the boxes.</strong> Use the connector words as clues — d'abord always comes first, enfin always comes last!</div>
+  <div id="reorderEx"></div>
+  <div class="audRow"><button class="bBl_" onclick="checkReorder()">✅ Check Order</button><button class="redoB" onclick="resetReorder()">🔄 Reset</button></div>
+  <div id="reorderFb" style="display:none;margin-top:9px;padding:11px;border-radius:10px;font-size:.82rem;font-weight:700;line-height:1.65"></div>
+
+  <!-- WRITE YOUR OWN INSTRUCTIONS -->
+  <div class="badge bMg" style="margin-top:14px">✍️ Write your own instructions — 4 steps minimum!</div>
+  <div class="infoBox">Choose a topic below and write 4–5 instructions in French using sequence connectors. Use verbs you already know! Topics: <strong>Comment préparer une salade / Comment aller à l'école / Comment se préparer le matin / Comment appeler un ami</strong></div>
+  <div class="seqBuild" id="seqBuildWrap"></div>
+  <div class="audRow"><button class="bMg_" onclick="checkSeqWriting()">✅ Get Coach Linda's Feedback</button><button class="bOut" id="seqSpk" onclick="spk(getSeqText(),this)">🔊 Hear my instructions</button></div>
+  <div class="coachFb" id="seqCoach"><div class="cfbLbl">👩🏾‍🏫 Coach Linda — Sequence Feedback</div><div class="cfbTxt" id="seqCoachTxt"></div></div>
+</div>
+<div class="navBar"><button class="bPrv" onclick="goSec(2)">← Back</button><button class="bNxt" onclick="goSec(4)">Adverbs →</button></div>
+</div>
+
+<!-- ══════════ SEC 4 — ADVERBS ══════════ -->
+<div class="sec" id="sec4">
+<div class="card">
+  <div class="cardHdr"><div class="cardIco bl">🕐</div><div><div class="cardTitle">Part 4 — Adverbes de temps et de lieu</div><div class="cardSub">When · Where · Frequency · Placement in sentences</div></div></div>
+  <div class="tcf">📌 <strong>TEF/TCF Canada:</strong> Adverbs of time and place appear in virtually every listening and reading task — they anchor when and where events happen. Using them correctly in your own production signals a strong A1/A2 level. · <em>Les adverbes de temps et de lieu structurent tout récit en français.</em></div>
+  <div class="gram">
+    <h3>Placement of adverbs in French</h3>
+    <p>French adverbs usually go <strong>after the verb</strong> they modify (unlike in English where they can move around freely).</p>
+    <div class="gramR">
+      ✅ Je <strong>mange souvent</strong> au restaurant. (I <em>often</em> eat at a restaurant.)<br>
+      ✅ Elle <strong>arrive toujours</strong> en retard. (She <em>always</em> arrives late.)<br>
+      ✅ Il <strong>travaille ici</strong>. (He works <em>here</em>.)<br>
+      ✅ <strong>Maintenant</strong>, je me prépare. (<em>Now</em>, I get ready.) ← sentence-start OK<br><br>
+      ❌ Je <em>souvent</em> mange... → ✅ Je mange <em>souvent</em>...<br><br>
+      💡 <strong style="color:var(--am)">TEF tip:</strong> Frequency adverbs (toujours, souvent, parfois, rarement, jamais) go directly after the conjugated verb.
+    </div>
+  </div>
+  <div class="badge bBl">🕐 Adverbes de temps · Time adverbs</div>
+  <div class="advGrid" id="timeAdvCards"></div>
+  <div class="audRow" style="margin-bottom:13px"><button class="bBl_" onclick="revAllAdv('ta')">🇬🇧 Reveal All English</button><button class="bBl_" onclick="spkAll(TIME_ADVS)">🔊 Hear All</button><button class="bRec" id="tar" onclick="dRec('tar','tap')">🎤 Repeat</button><button class="bPb" id="tap" onclick="pBlob('tap')">▶️</button></div>
+  <div class="badge bMg">📍 Adverbes de lieu · Place adverbs</div>
+  <div class="advGrid" id="placeAdvCards"></div>
+  <div class="audRow" style="margin-bottom:13px"><button class="bMg_" onclick="revAllAdv('pa')">🇬🇧 Reveal All English</button><button class="bMg_" onclick="spkAll(PLACE_ADVS)">🔊 Hear All</button><button class="bRec" id="par" onclick="dRec('par','pap')">🎤 Repeat</button><button class="bPb" id="pap" onclick="pBlob('pap')">▶️</button></div>
+  <div class="badge bAm" style="margin-top:4px">🎯 Adverb Exercises</div>
+  <div id="advEx"></div>
+  <div class="audRow"><button class="bBl_" onclick="checkAdvEx()">✅ Check</button><button class="redoB" onclick="resetAdvEx()">🔄 Redo</button></div>
+  <div id="advExFb" style="display:none;margin-top:8px;padding:10px;border-radius:10px;font-size:.82rem;font-weight:700;line-height:1.6"></div>
+</div>
+<div class="navBar"><button class="bPrv" onclick="goSec(3)">← Back</button><button class="bNxt" onclick="goSec(5)">Story Time →</button></div>
+</div>
+
+<!-- ══════════ SEC 5 — STORY COMPREHENSION ══════════ -->
+<div class="sec" id="sec5">
+<div class="card">
+  <div class="cardHdr"><div class="cardIco mg">📖</div><div><div class="cardTitle">Part 5 — Story Time: La journée de Dr. Fatou</div><div class="cardSub">Listening · Comprehension in French · Sequence spotting · New vocabulary</div></div></div>
+  <div class="tcf">📌 <strong>TEF/TCF Canada Listening:</strong> Extended monologue descriptions (someone describing their day, their job, a sequence of events) are a core listening format in TEF/TCF. Notice how Dr. Fatou uses linking words to structure her account — examiners test whether you can identify these.</div>
+  <div class="coach"><div class="coachAv">👩🏾‍🏫</div><div><div class="coachName">Coach Linda</div><div class="coachTxt">"Listen to Dr. Fatou describe her day. As you listen, <strong>count how many linking words you hear</strong> (d'abord, ensuite, puis, mais, parce que, donc, enfin...). The English is hidden — click to reveal after you've tried to understand. Answer the comprehension questions in French!"</div></div></div>
+
+  <div class="storyBox">
+    <div class="storyLbl">📖 La journée de Dr. Fatou Diallo, médecin généraliste — Dakar, Sénégal</div>
+    <div class="storyTxt" id="storyTxt">
+      Je <span class="vf">m'appelle<span class="vfT"><span class="vfEn">my name is (literally: I call myself)</span><span class="vfIpa">[mapɛl]</span><span class="vfEx">Je m'appelle Fatou — it's a reflexive verb!</span></span></span> Fatou Diallo et je suis <span class="vf">médecin généraliste<span class="vfT"><span class="vfEn">general practitioner / GP</span><span class="vfIpa">[medɛ̃ ʒeneʁalist]</span></span></span>. <strong>D'abord</strong>, je me réveille à cinq heures trente <span class="vf">parce que<span class="vfT"><span class="vfEn">because</span><span class="vfIpa">[paʁskə]</span><span class="vfEx">Parce que introduces a reason or explanation.</span></span></span> mes premières consultations commencent à sept heures. Je <span class="vf">me prépare<span class="vfT"><span class="vfEn">I get ready</span><span class="vfEx">Je me prépare rapidement le matin.</span></span></span> rapidement — je me lave, je m'habille et je prends un café. <strong>Ensuite</strong>, je <span class="vf">consulte<span class="vfT"><span class="vfEn">I see patients / I consult</span><span class="vfIpa">[kɔ̃sylt]</span></span></span> entre quinze et vingt patients par jour. C'est beaucoup, <strong>mais</strong> j'aime mon <span class="vf">métier<span class="vfT"><span class="vfEn">profession / job / trade</span><span class="vfIpa">[metje]</span></span></span> <span class="vf">parce que<span class="vfT"><span class="vfEn">because</span></span></span> j'aide les gens. <strong>Puis</strong>, à midi, je <span class="vf">déjeune<span class="vfT"><span class="vfEn">I have lunch</span><span class="vfIpa">[deʒœn]</span></span></span> rapidement — <span class="vf">souvent<span class="vfT"><span class="vfEn">often</span><span class="vfIpa">[suvɑ̃]</span></span></span> une salade ou un sandwich. Je ne mange pas de viande rouge <strong>parce que</strong> je <span class="vf">surveille mon alimentation<span class="vfT"><span class="vfEn">I watch what I eat / I monitor my diet</span></span></span>. <strong>Après</strong> le déjeuner, j'ai encore des consultations jusqu'à dix-huit heures. <strong>Enfin</strong>, le soir, je rentre <span class="vf">chez moi<span class="vfT"><span class="vfEn">to my home / back home</span><span class="vfIpa">[ʃe mwa]</span></span></span>, je dîne avec ma famille et je lis des <span class="vf">dossiers médicaux<span class="vfT"><span class="vfEn">medical files / patient records</span></span></span>. Je me couche <span class="vf">tard<span class="vfT"><span class="vfEn">late</span><span class="vfIpa">[taʁ]</span></span></span> — <span class="vf">souvent<span class="vfT"><span class="vfEn">often</span></span></span> à vingt-trois heures — <strong>mais</strong> je suis heureuse.
+    </div>
+    <div style="font-size:.69rem;color:var(--mut);margin-top:8px;cursor:pointer;font-weight:700" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">🇬🇧 Show / Hide English Translation</div>
+    <div style="display:none;margin-top:8px;font-size:.78rem;color:var(--mut);line-height:1.75;font-style:italic;border-top:1px solid var(--bdr2);padding-top:9px">My name is Fatou Diallo and I am a GP. First, I wake up at 5:30am because my first consultations start at 7am. I get ready quickly — I wash, get dressed and have a coffee. Then, I see between 15 and 20 patients per day. It's a lot, but I love my job because I help people. Then at noon I have lunch quickly — often a salad or a sandwich. I don't eat red meat because I watch what I eat. After lunch I have more consultations until 6pm. Finally, in the evening, I go home, have dinner with my family and read medical files. I go to bed late — often at 11pm — but I am happy.</div>
+    <div class="audRow" style="margin-top:11px">
+      <button class="bBl_" id="storySpkBtn" onclick="spk(STORY_TXT,this)">🔊 Listen to story</button>
+      <button class="bOut" onclick="spk(STORY_TXT,this,.62)">🐢 Slow</button>
+      <button class="bRec" id="stR" onclick="dRec('stR','stP')">🎤 Read aloud</button>
+      <button class="bPb" id="stP" onclick="pBlob('stP')">▶️</button>
+    </div>
+  </div>
+
+  <div class="badge bMg">🔍 Spot the connectors — Find them in the text</div>
+  <div class="infoBox">Before answering questions, count the linking words in Dr. Fatou's story. Type the number below:</div>
+  <div style="display:flex;gap:9px;align-items:center;margin-bottom:13px"><input class="flInp" id="connCount" type="number" min="0" max="20" placeholder="How many?" style="max-width:110px"><button class="bBl_" style="min-height:36px;font-size:.78rem" onclick="checkConnCount()">Check</button><div id="connFb" style="font-size:.8rem;font-weight:700;color:var(--mut);margin-left:7px"></div></div>
+
+  <div class="badge bMg">📝 Comprehension questions — in French (TEF/TCF style)</div>
+  <div id="storyQs"></div>
+  <div class="audRow"><button class="bBl_" onclick="checkStoryQs()">✅ Submit</button><button class="redoB" onclick="resetStoryQs()">🔄 Redo</button></div>
+  <div class="scoreBox" id="storyScore"><div class="scoreN" id="storyScoreN">0/7</div><p style="font-size:.77rem;color:var(--gn);margin-top:4px;font-weight:600">Story Comprehension</p></div>
+  <div class="gate" id="gate5"><p>⛔ Below 65% — Re-listen to Dr. Fatou's story and focus on the time words and the linking connectors!</p><button class="bBl_" onclick="resetStoryQs()">🔄 Try Again</button></div>
+</div>
+<div class="navBar"><button class="bPrv" onclick="goSec(4)">← Back</button><button class="bNxt" onclick="goSec(6)">Dictation →</button></div>
+</div>
+
+<!-- ══════════ SEC 6 — DICTATION ══════════ -->
+<div class="sec" id="sec6">
+<div class="card">
+  <div class="cardHdr"><div class="cardIco bl">🎧</div><div><div class="cardTitle">Part 6 — Dictation Lab</div><div class="cardSub">Listen · Write exactly · Grammar correction explained · 5 levels</div></div></div>
+  <div class="tcf">📌 <strong>TEF Canada Listening:</strong> The dictation trains all four TEF skills simultaneously — listening accuracy, spelling, grammar recognition, and written production. When Coach Linda corrects an answer, she explains <em>why</em> it is right or wrong. Read every correction carefully!</div>
+  <div class="coach"><div class="coachAv">👩🏾‍🏫</div><div><div class="coachName">Coach Linda</div><div class="coachTxt">"Press 🔊 to hear, then type exactly what you hear — including every accent and apostrophe. When you check, I will tell you <strong>what was wrong, why it was wrong, and what the correct form is</strong>. This is how you improve fast. Don't just check and move on — <strong>read my correction and redo!</strong>"</div></div></div>
+  <div class="badge bBl">Level 1 — Connector words</div><div id="dict1"></div>
+  <div class="badge bBl" style="margin-top:12px">Level 2 — Short linked phrases</div><div id="dict2"></div>
+  <div class="badge bBl" style="margin-top:12px">Level 3 — Full sentences with connectors</div><div id="dict3"></div>
+  <div class="badge bBl" style="margin-top:12px">Level 4 — Professional routine sentence</div><div id="dict4"></div>
+  <div class="badge bBl" style="margin-top:12px">Level 5 — Story extract (Dr. Fatou)</div><div id="dict5"></div>
+</div>
+<div class="navBar"><button class="bPrv" onclick="goSec(5)">← Back</button><button class="bNxt" onclick="goSec(7)">Writing + Quiz →</button></div>
+</div>
+
+<!-- ══════════ SEC 7 — WRITING + QUIZ + REFLECTION ══════════ -->
+<div class="sec" id="sec7">
+<!-- TIMED COPY -->
+<div class="card">
+  <div class="cardHdr"><div class="cardIco am">⏱️</div><div><div class="cardTitle">Part 7A — Timed Copy Challenge</div><div class="cardSub">3 minutes · Linking words in context · Spelling accuracy</div></div></div>
+  <div class="tcf">📌 <strong>TEF Canada Writing:</strong> Every missing accent and comma costs marks. This paragraph uses ALL today's connector vocabulary — copy it precisely to build muscle memory for TEF writing!</div>
+  <div style="background:linear-gradient(135deg,#FFFEF8,#F8FFF5);border:1.5px solid rgba(192,112,0,.25);border-radius:var(--r);padding:16px;margin-bottom:13px">
+    <div style="font-size:.59rem;font-weight:700;color:var(--am);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:9px;font-family:'Josefin Sans',sans-serif">📋 Copy this paragraph — read it first:</div>
+    <div style="font-size:.87rem;color:var(--txt);line-height:2.15;font-family:'Libre Baskerville',serif" id="copyPara">D'abord, je me lève à six heures parce que je commence le travail à huit heures. Ensuite, je prends le petit déjeuner — souvent du pain et du café. Puis, je me prépare et je pars. Je travaille toujours dur, mais je rentre chez moi le soir parce que ma famille est importante pour moi. Enfin, je me couche tard, donc je suis souvent fatigué(e) le matin !</div>
+    <div class="audRow"><button class="bBl_" onclick="spk(document.getElementById('copyPara').textContent,this)">🔊 Listen first</button><button class="bOut" onclick="spk(document.getElementById('copyPara').textContent,this,.62)">🐢 Slow</button></div>
+  </div>
+  <div id="tdDisp">3:00</div>
+  <button class="bMg_" id="tcStartBtn" style="display:flex;margin:0 auto 11px;justify-content:center" onclick="startCopyTimer()">▶ Start Timer</button>
+  <textarea class="txInp" id="copyTA" rows="5" placeholder="Copy the text here exactly — every accent and punctuation mark counts!" disabled oninput="updateCopyWC()"></textarea>
+  <div class="wcD" id="copyWC">0 words</div>
+  <div class="audRow" style="margin-top:8px">
+    <button class="bBl_" id="checkCopyBtn" onclick="checkCopyTask()" style="display:none">✅ Check my copy</button>
+    <button class="bOut" id="readCopyBtn" onclick="spk(document.getElementById('copyTA').value,this)" style="display:none">🔊 Hear mine</button>
+    <button class="bRec" id="copRec" onclick="dRec('copRec','copPb')" style="display:none">🎤 Record</button>
+    <button class="bPb" id="copPb" onclick="pBlob('copPb')" style="display:none">▶️</button>
+  </div>
+  <div id="copyFb" style="display:none;margin-top:9px;padding:12px;border-radius:10px;font-size:.82rem;font-weight:700;line-height:1.7"></div>
+</div>
+
+<!-- STORYTELLING WRITING -->
+<div class="card">
+  <div class="cardHdr"><div class="cardIco mg">✍️</div><div><div class="cardTitle">Part 7B — Storytelling: Write a Sequenced Account</div><div class="cardSub">7+ sentences · Use ALL linking words · Your story · TEF writing practice</div></div></div>
+  <div class="tcf">📌 <strong>TEF/TCF Canada Production Écrite:</strong> The writing section often asks you to describe a sequence of events, explain a routine, or tell a short story. Today you practice exactly that — using d'abord, ensuite, puis, parce que, mais, donc, et enfin to connect your sentences. This is <strong>TEF gold</strong>.</div>
+  <div class="coach"><div class="coachAv">👩🏾‍🏫</div><div><div class="coachName">Coach Linda</div><div class="coachTxt">"Write <strong>7 or more French sentences</strong> telling a story — it can be your daily routine, a professional's day, what you did last week (use the verbs we know), or a sequence of instructions. <strong>Use at least 5 different linking words</strong> from today. I will check your grammar, explain any errors, and suggest improvements. This is the most important writing activity so far!"</div></div></div>
+  <div class="badge bMg">💬 Sentence starters — click to insert</div>
+  <div class="starterChips" id="starterChips"></div>
+  <textarea class="txInp" id="freeTA" rows="9" placeholder="Write your sequenced story here in French. Use: D'abord... Ensuite... Puis... Après... Mais... Parce que... Donc... Enfin... Souvent... Parfois..." style="margin-bottom:9px" oninput="updateFreeWC()"></textarea>
+  <div class="wcD" id="freeWC">0 words · 0 linking words detected</div>
+  <div class="audRow" style="margin-top:8px">
+    <button class="bMg_" onclick="checkFreeWriting()">✅ Get Coach Linda's Full Correction</button>
+    <button class="bOut" onclick="spk(document.getElementById('freeTA').value,this)">🔊 Hear it</button>
+    <button class="bRec" id="freeRec" onclick="dRec('freeRec','freePb')">🎤 Record</button>
+    <button class="bPb" id="freePb" onclick="pBlob('freePb')">▶️</button>
+    <button class="redoB" onclick="clearFree()">🔄 Clear</button>
+  </div>
+  <div class="coachFb" id="freeCoach"><div class="cfbLbl">👩🏾‍🏫 Full Correction — Coach Linda</div><div class="cfbTxt" id="freeCoachTxt"></div></div>
+  <div class="ssBox" id="freeSS"><div class="ssTtl">📸 Fast French Lab · Jour 12 · Mon histoire</div><div class="ssW" id="freeSSW"></div><div class="ssRem">📸 Screenshot → WhatsApp for full correction from Coach Linda!</div></div>
+</div>
+
+<!-- FINAL QUIZ -->
+<div class="card">
+  <div class="cardHdr"><div class="cardIco bl">🏆</div><div><div class="cardTitle">Part 7C — Final Quiz + Open Questions + Reflection</div><div class="cardSub">10 questions · TEF-style · Complete Day 12</div></div></div>
+  <div class="badge bBl">🏆 Final Quiz — 10 Questions</div>
+  <div id="finalQuiz"></div>
+  <div class="scoreBox" id="quizSc"><div class="scoreN" id="quizScN">0/10</div><p style="font-size:.77rem;color:var(--gn);margin-top:4px;font-weight:600" id="quizScLbl">Final Score</p></div>
+  <div class="gate" id="gate7"><p>⛔ Below 70% — Review the linking words section and try again!</p><button class="bBl_" onclick="resetQuiz()">🔄 Try Again</button></div>
+
+  <!-- OPEN QUESTIONS -->
+  <div class="badge bMg" style="margin-top:18px">💬 Open Questions — Your answers in French</div>
+  <div class="infoBox">These are TEF-style personal response questions. Use linking words in every answer! There are no wrong answers — but grammar and connectors will be checked.</div>
+  <div id="openQs"></div>
+  <div class="audRow"><button class="bMg_" onclick="checkOpenQs()">✅ Get Feedback on All Answers</button></div>
+  <div class="coachFb" id="openCoach"><div class="cfbLbl">👩🏾‍🏫 Open Questions Feedback — Coach Linda</div><div class="cfbTxt" id="openCoachTxt"></div></div>
+
+  <!-- REFLECTION -->
+  <div class="badge bBl" style="margin-top:16px">📝 Reflection (optional)</div>
+  <div id="reflQs"></div>
+  <div style="background:var(--bg3);border:1px solid var(--bdr2);border-radius:var(--r);padding:13px;margin-top:13px">
+    <div style="font-size:.59rem;font-weight:700;color:var(--mg);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;font-family:'Josefin Sans',sans-serif">How are you feeling NOW? · Comment tu te sens maintenant ?</div>
+    <div class="moodRow" id="mERow" style="justify-content:flex-start;gap:7px;flex-wrap:wrap"><button class="moodBtn" onclick="selMood('e',this,'😩')">😩</button><button class="moodBtn" onclick="selMood('e',this,'😐')">😐</button><button class="moodBtn" onclick="selMood('e',this,'🙂')">🙂</button><button class="moodBtn" onclick="selMood('e',this,'😄')">😄</button><button class="moodBtn" onclick="selMood('e',this,'🔥')">🔥</button></div>
+  </div>
+  <button class="bNxt" style="width:100%;justify-content:center;margin-top:15px;display:flex" onclick="completeLesson()">🎉 Complete Day 12!</button>
+</div>
+<div class="navBar"><button class="bPrv" onclick="goSec(6)">← Back</button></div>
+</div>
+
+<!-- COMPLETION -->
+<div id="compSc">
+  <div style="font-size:3.5rem;margin-bottom:.8rem">🔗</div>
+  <h1 style="font-family:'Josefin Sans',sans-serif;font-size:1.7rem;color:var(--mg);margin-bottom:.3rem">Félicitations !</h1>
+  <p style="color:var(--mut);font-size:.84rem;margin-bottom:.4rem">Day 12 complete · Linking words mastered · Stories told in French!</p>
+  <div style="background:var(--mgb);border:1px solid rgba(181,38,90,.28);border-radius:var(--rsm);padding:9px 13px;font-size:.8rem;color:var(--mg);font-weight:600;margin:10px 0">🎊 You can now link ideas, sequence events, explain reasons, and tell stories in French!</div>
+  <div class="stGrid">
+    <div class="stCard"><div style="font-size:1.2rem;margin-bottom:3px">✍️</div><div class="stV" id="stWords">0</div><div class="stL">Words written</div></div>
+    <div class="stCard"><div style="font-size:1.2rem;margin-bottom:3px">🏆</div><div class="stV" id="stQuiz">—%</div><div class="stL">Quiz score</div></div>
+    <div class="stCard"><div style="font-size:1.2rem;margin-bottom:3px">🎤</div><div class="stV" id="stSpk">0</div><div class="stL">Speaking sessions</div></div>
+    <div class="stCard"><div style="font-size:1.2rem;margin-bottom:3px">🔗</div><div class="stV" id="stLinks">0</div><div class="stL">Connectors used</div></div>
+  </div>
+  <div style="background:var(--blb);border:1px solid var(--bdr2);border-radius:var(--rsm);padding:9px 13px;font-size:.79rem;color:var(--bl);font-weight:600;margin:9px 0">Mood: <span id="stMs">—</span> → <span id="stMe">—</span></div>
+  <div id="saveCon" style="background:var(--gnb);border:1px solid var(--gn);border-radius:var(--rsm);padding:9px;font-size:.77rem;color:var(--gn);font-weight:700;margin:9px 0;display:none">✅ Progress saved to Fast French Lab!</div>
+  <p style="font-size:.76rem;color:var(--mut);margin:9px 0">📸 Screenshot and send to the WhatsApp group!</p>
+  <div style="background:linear-gradient(135deg,#F0F4FF,#E8EEFF);border:1.5px solid var(--bdr2);border-radius:var(--r);padding:14px;margin-top:13px;font-size:.82rem;color:var(--txt2);line-height:1.75">
+    <span style="color:var(--mg);font-weight:700;font-family:'Josefin Sans',sans-serif">👩🏾‍🏫 Coach Linda:</span> "Day 12 — and you just learned one of the most powerful skills in French: connecting your ideas. D'abord you started. Ensuite you practised. Puis you wrote. Parce que you worked hard, your French is now more natural. Mais — we're not stopping here. Enfin, remember: the more you use these connectors, the more you sound like a real French speaker. À bientôt pour le Jour 13 !"
+  </div>
+</div>
+</div>
+
+<div class="cfloat"><div class="cbubble" id="cb"><div class="cbName">Coach Linda</div><span id="cbTxt"></span></div><div class="cav" onclick="toggleCoach()">👩🏾‍🏫</div></div>
+<button id="dictFab" onclick="openDict()" title="Dictionary">📖</button>
+<div id="dictP">
+  <button id="dpX" onclick="closeDict()">×</button>
+  <div class="dpH"></div>
+  <h3 style="font-size:.88rem;font-weight:700;margin-bottom:3px;color:var(--txt)">📖 French Dictionary</h3>
+  <p style="font-size:.69rem;color:var(--mut);margin-bottom:9px">Look up any word — opens in a popup.</p>
+  <div class="dpRow"><input type="text" id="dpW" placeholder="Type a French word..." autocomplete="off"><button id="dpGo" onclick="dpLookup()">Look up →</button></div>
+  <div id="dpLks"></div>
+</div>
+
+<script>
+const AT_TOKEN='patUosqmnatcmyQ9b.122d09bdf7cce0da1444baf44f88eb6ddb41aa27312a1ec65ca5cd700c51a2e9';
+const AT_BASE='appYOYauNLO2qcSaT';
+const AM='claude-sonnet-4-6';
+const AT_L='Lesson Submissions';const AT_S='Speaking Progress';const AT_R='Reflection Journal';
+
+let sN='',sE='',mS='',mE='';
+let curSec=1,blobs={},mRecs={},cTmr=null,spkN=0;
+let copySecs=180,copyStarted=false,copyTmr=null;
+let profDone={},chunkDone={},advDone={},storyDone={},quizDone={};
+let storySc=0,linkCount=0;
+
+// VOICE
+let frVoice=null;
+function loadFrVoice(){return new Promise(res=>{const t=(n)=>{const vs=speechSynthesis.getVoices();const v=vs.find(v=>v.lang==='fr-FR'&&/thomas|nicolas/i.test(v.name))||vs.find(v=>v.lang==='fr-FR'&&/google/i.test(v.name))||vs.find(v=>v.lang==='fr-FR')||vs.find(v=>v.lang.startsWith('fr'));if(v||n<=0)res(v||null);else setTimeout(()=>t(n-1),300);};speechSynthesis.onvoiceschanged=()=>t(0);t(10);});}
+window.addEventListener('load',()=>loadFrVoice().then(v=>frVoice=v));
+function spk(t,btn,rate){if(!t||!t.trim())return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(frVoice)u.voice=frVoice;u.lang='fr-FR';u.rate=rate||0.82;u.pitch=0.95;if(btn&&btn.textContent){const o=btn.textContent;btn.textContent='⏸...';u.onend=()=>btn.textContent=o;}speechSynthesis.speak(u);}
+function spkAll(arr){spk(arr.map(a=>(a.fr||a)+'. '+(a.ex||'')).join(' '),null);}
+async function dRec(rId,pbId){const btn=document.getElementById(rId);if(!btn)return;if(mRecs[rId]&&mRecs[rId].state==='recording'){mRecs[rId].stop();return;}try{const st=await navigator.mediaDevices.getUserMedia({audio:true});let ch=[];const mr=new MediaRecorder(st);mRecs[rId]=mr;mr.ondataavailable=e=>{if(e.data.size>0)ch.push(e.data);};mr.onstop=()=>{blobs[pbId]=new Blob(ch,{type:'audio/webm'});st.getTracks().forEach(t=>t.stop());btn.classList.remove('on');btn.textContent='🎤';const pb=document.getElementById(pbId);if(pb)pb.classList.add('show');spkN++;showCoach('✅ Recorded! Press ▶️ to hear yourself.',3500);};mr.start();btn.classList.add('on');btn.textContent='⏹ Stop';showCoach('🎤 Recording... speak clearly!',0);}catch(e){showCoach('⚠️ Microphone not available.',3000);}}
+function pBlob(id){if(!blobs[id])return;new Audio(URL.createObjectURL(blobs[id])).play();}
+
+// DATA
+const MIRROR_SPK=["D'abord, je me lève. Ensuite, je prends le café. Puis, je pars.", "Je travaille beaucoup, mais je suis heureux parce que j'aime mon métier.", 'Il est tard, donc je me couche. Enfin, je dors bien.', 'Elle consulte souvent ses patients parce que la santé est importante.', "D'abord, il analyse les plans. Ensuite, il supervise les ouvriers. Enfin, il résout les problèmes."];
+const STEP_SPK=["D'abord, mets de l'eau dans la bouilloire et fais-la bouillir.", 'Ensuite, mets du café en poudre dans la cafetière.', "Puis, verse l'eau chaude sur le café et attends deux minutes.", 'Après, filtre le café dans une tasse.', 'Enfin, ajoute du sucre ou du lait si tu veux, et déguste !', "D'abord, appelle le cabinet médical pour prendre un rendez-vous.", "Ensuite, prépare ta carte d'identité et ton carnet de santé.", "Puis, arrive à l'heure parce que le médecin a beaucoup de patients.", 'Après, explique tes symptômes clairement au médecin.', "Enfin, prends l'ordonnance et va à la pharmacie.", "D'abord, lave bien les légumes — les tomates, la laitue, les carottes.", 'Ensuite, coupe les légumes en petits morceaux.', 'Puis, mets tous les légumes dans un grand saladier.', "Après, ajoute de l'huile d'olive, du vinaigre et du sel.", 'Enfin, mélange bien et sers immédiatement.'];
+const PROF_SPK=['D abord, Fatou se reveille a cinq heures trente parce qu elle a ses premieres consultations a sept heures. Ensuite, elle examine ses patients et prescrit des medicaments. Elle aime son metier, mais elle est souvent epuisee le soir.', 'D abord, Pierre prepare ses cours la veille. Ensuite, il arrive a l ecole primaire a huit heures. Puis, il enseigne le francais, les maths et les sciences. Il corrige les copies le soir. Enfin, il se couche a vingt-deux heures.', 'D abord, Aisha se leve a l aube, a cinq heures du matin. Ensuite, elle ouvre sa boutique au marche. Puis, elle negocie les prix avec les clients. Elle aime discuter parce que le contact humain est important. Mais parfois le marche ferme tard.', 'Emma travaille en hopital. D abord, elle prend son service a sept heures. Ensuite, elle soigne les patients et administre des medicaments. Elle travaille souvent la nuit parce que l hopital n arrete jamais.', 'Kwame est ingenieur civil. D abord, il analyse les plans de construction. Ensuite, il supervise les ouvriers sur le chantier. Puis, il resout les problemes techniques. Il aime son travail, mais il voyage souvent.'];
+const PROFESSIONALS=[
+  {name:"Dr. Fatou Diallo",role:"Médecin généraliste · General practitioner",color:"mg",emoji:"🧑‍⚕️",
+   fr:"D'abord, Fatou se réveille à <span class='vf'>cinq heures trente<span class='vfT'><span class='vfEn'>5:30am</span></span></span> parce qu'elle a ses premières <span class='vf'>consultations<span class='vfT'><span class='vfEn'>medical appointments / consultations</span><span class='vfEx'>Elle a vingt consultations par jour.</span></span></span> à sept heures. Ensuite, elle <span class='vf'>examine<span class='vfT'><span class='vfEn'>she examines</span></span></span> ses patients et <span class='vf'>prescrit<span class='vfT'><span class='vfEn'>she prescribes (medicine)</span></span></span> des médicaments. Elle <span class='vf'>aime son métier<span class='vfT'><span class='vfEn'>loves her job/profession</span></span></span>, mais elle est souvent <span class='vf'>épuisée<span class='vfT'><span class='vfEn'>exhausted</span><span class='vfIpa'>[epɥize]</span></span></span> le soir.",
+   en:"First, Fatou wakes up at 5:30am because her first consultations start at 7am. Then she examines her patients and prescribes medication. She loves her job, but is often exhausted in the evening."},
+  {name:"M. Pierre Leconte",role:"Enseignant · Primary school teacher",color:"bl",emoji:"👨‍🏫",
+   fr:"D'abord, Pierre <span class='vf'>prépare ses cours<span class='vfT'><span class='vfEn'>prepares his lessons</span><span class='vfEx'>Il prépare ses cours le soir.</span></span></span> la veille. Ensuite, il arrive à l'<span class='vf'>école primaire<span class='vfT'><span class='vfEn'>primary school</span></span></span> à huit heures. Puis, il <span class='vf'>enseigne<span class='vfT'><span class='vfEn'>he teaches</span><span class='vfIpa'>[ɑ̃sɛɲ]</span></span></span> le français, les maths et les sciences. Il <span class='vf'>corrige<span class='vfT'><span class='vfEn'>he corrects / marks</span></span></span> les copies le soir parce qu'il veut que ses élèves progressent. Enfin, il se couche à vingt-deux heures, donc il est <span class='vf'>bien reposé<span class='vfT'><span class='vfEn'>well-rested</span></span></span> le matin.",
+   en:"First, Pierre prepares his lessons the evening before. Then he arrives at the primary school at 8am. Next, he teaches French, maths and science. He marks copies in the evening because he wants his students to progress. Finally, he goes to bed at 10pm, so he is well-rested in the morning."},
+  {name:"Mme Aisha Koné",role:"Commerçante · Market trader",color:"am",emoji:"🛍️",
+   fr:"D'abord, Aisha se lève à <span class='vf'>l'aube<span class='vfT'><span class='vfEn'>dawn / at daybreak</span><span class='vfIpa'>[lob]</span></span></span> — à cinq heures du matin. Ensuite, elle <span class='vf'>ouvre sa boutique<span class='vfT'><span class='vfEn'>opens her shop</span><span class='vfEx'>Elle ouvre sa boutique au marché.</span></span></span> au marché. Puis, elle <span class='vf'>négocie<span class='vfT'><span class='vfEn'>she negotiates (prices)</span></span></span> les prix avec les clients. Elle aime <span class='vf'>discuter<span class='vfT'><span class='vfEn'>to chat / to discuss</span></span></span> parce que le <span class='vf'>contact humain<span class='vfT'><span class='vfEn'>human contact / connection with people</span></span></span> est important pour elle. Mais parfois, le marché ferme <span class='vf'>tard<span class='vfT'><span class='vfEn'>late</span></span></span>, donc elle rentre épuisée.",
+   en:"First, Aisha gets up at dawn — at 5am. Then she opens her shop at the market. Next, she negotiates prices with customers. She loves chatting because human connection matters to her. But sometimes the market closes late, so she gets home exhausted."},
+  {name:"Emma Renaud",role:"Infirmière · Nurse — Montréal",color:"gn",emoji:"👩‍⚕️",
+   fr:"Emma travaille en <span class='vf'>hôpital<span class='vfT'><span class='vfEn'>hospital</span><span class='vfIpa'>[ɔpital]</span></span></span>. D'abord, elle <span class='vf'>prend son service<span class='vfT'><span class='vfEn'>starts her shift</span><span class='vfEx'>Elle prend son service à sept heures.</span></span></span> à sept heures. Ensuite, elle <span class='vf'>soigne<span class='vfT'><span class='vfEn'>she cares for / treats (patients)</span></span></span> les patients et <span class='vf'>administre<span class='vfT'><span class='vfEn'>she administers (medication)</span></span></span> des médicaments. Elle travaille souvent <span class='vf'>la nuit<span class='vfT'><span class='vfEn'>at night</span></span></span> parce que l'hôpital n'<span class='vf'>arrête jamais<span class='vfT'><span class='vfEn'>never stops / never closes</span></span></span>. Mais elle est fière de son travail, donc elle continue.",
+   en:"Emma works in a hospital. First, she starts her shift at 7am. Then she cares for patients and administers medication. She often works at night because the hospital never stops. But she is proud of her work, so she continues."},
+  {name:"Kwame Asante",role:"Ingénieur civil · Civil engineer — Accra",color:"pu",emoji:"👷",
+   fr:"Kwame est <span class='vf'>ingénieur civil<span class='vfT'><span class='vfEn'>civil engineer</span></span></span>. D'abord, il <span class='vf'>analyse les plans<span class='vfT'><span class='vfEn'>analyses the plans / blueprints</span></span></span> de construction. Ensuite, il <span class='vf'>supervise<span class='vfT'><span class='vfEn'>he supervises</span></span></span> les <span class='vf'>ouvriers<span class='vfT'><span class='vfEn'>workers / labourers</span><span class='vfIpa'>[uvʁje]</span></span></span> sur le <span class='vf'>chantier<span class='vfT'><span class='vfEn'>construction site</span><span class='vfIpa'>[ʃɑ̃tje]</span></span></span>. Puis, il résout les problèmes techniques parce qu'il est <span class='vf'>responsable<span class='vfT'><span class='vfEn'>responsible for</span></span></span> de la sécurité. Il aime son travail, mais il voyage souvent, donc sa famille lui <span class='vf'>manque<span class='vfT'><span class='vfEn'>he misses his family (literally: his family is missing to him)</span><span class='vfEx'>Ma famille me manque — a key French structure!</span></span></span>.",
+   en:"Kwame is a civil engineer. First, he analyses construction plans. Then he supervises workers on the building site. Next, he solves technical problems because he is responsible for safety. He loves his work, but he travels often, so he misses his family."}
+];
+
+const SEQ_CHUNKS=[
+  {fr:"D'abord",en:"First / First of all",ex:"D'abord, je me lève à six heures.",col:"bl"},
+  {fr:"Ensuite",en:"Then / Next",ex:"Ensuite, je prends le petit déjeuner.",col:"bl"},
+  {fr:"Puis",en:"Then / Next (stronger sequence)",ex:"Puis, je me prépare pour sortir.",col:"bl"},
+  {fr:"Après",en:"After / Afterwards",ex:"Après le travail, je rentre chez moi.",col:"bl"},
+  {fr:"Enfin",en:"Finally / At last",ex:"Enfin, je me couche à vingt-deux heures.",col:"bl"},
+  {fr:"En premier lieu",en:"In the first place (formal)",ex:"En premier lieu, il faut analyser le problème.",col:"bl"}
+];
+const LOGIC_CHUNKS=[
+  {fr:"Mais",en:"But",ex:"Je veux manger, mais je suis au régime.",col:"mg"},
+  {fr:"Parce que",en:"Because (explains reason)",ex:"Je reste ici parce que je suis fatigué.",col:"mg"},
+  {fr:"Car",en:"Because / For (formal version)",ex:"Je pars tôt, car le train arrive à huit heures.",col:"mg"},
+  {fr:"Donc",en:"So / Therefore",ex:"Il est tard, donc je pars.",col:"mg"},
+  {fr:"Alors",en:"So / Then (consequence)",ex:"Je suis en retard, alors je cours.",col:"mg"},
+  {fr:"Cependant",en:"However / Yet (formal)",ex:"Je suis fatigué. Cependant, je travaille.",col:"mg"}
+];
+const ADD_CHUNKS=[
+  {fr:"Et",en:"And",ex:"Je mange et je bois.",col:"am"},
+  {fr:"Ou",en:"Or",ex:"Tu préfères le café ou le thé ?",col:"am"},
+  {fr:"Aussi",en:"Also / Too",ex:"Je parle français et j'aime aussi l'espagnol.",col:"am"},
+  {fr:"De plus",en:"Moreover / Furthermore",ex:"Il travaille bien. De plus, il est ponctuel.",col:"am"},
+  {fr:"C'est pourquoi",en:"That is why",ex:"Je suis en retard. C'est pourquoi je cours.",col:"am"},
+  {fr:"En effet",en:"Indeed / In fact",ex:"Il fait chaud. En effet, c'est l'été.",col:"am"}
+];
+
+const TIME_ADVS=[
+  {fr:"maintenant",en:"now",ex:"Maintenant, je me prépare.",ipa:"[mɛ̃tnɑ̃]",id:"ta0"},
+  {fr:"bientôt",en:"soon",ex:"Je pars bientôt.",ipa:"[bjɛ̃to]",id:"ta1"},
+  {fr:"hier",en:"yesterday",ex:"Hier, j'ai travaillé beaucoup.",ipa:"[jɛʁ]",id:"ta2"},
+  {fr:"demain",en:"tomorrow",ex:"Demain, je commence à 8h.",ipa:"[d(ə)mɛ̃]",id:"ta3"},
+  {fr:"souvent",en:"often",ex:"Je mange souvent au restaurant.",ipa:"[suvɑ̃]",id:"ta4"},
+  {fr:"toujours",en:"always",ex:"Elle est toujours ponctuelle.",ipa:"[tuʒuʁ]",id:"ta5"},
+  {fr:"parfois",en:"sometimes",ex:"Je suis parfois en retard.",ipa:"[paʁfwa]",id:"ta6"},
+  {fr:"jamais",en:"never",ex:"Je ne mange jamais de sucre.",ipa:"[ʒamɛ]",id:"ta7"},
+  {fr:"tôt",en:"early",ex:"Il se lève tôt.",ipa:"[to]",id:"ta8"},
+  {fr:"tard",en:"late",ex:"Elle rentre tard le soir.",ipa:"[taʁ]",id:"ta9"},
+  {fr:"déjà",en:"already",ex:"J'ai déjà mangé.",ipa:"[deʒa]",id:"ta10"},
+  {fr:"encore",en:"still / again",ex:"Il travaille encore.",ipa:"[ɑ̃kɔʁ]",id:"ta11"}
+];
+const PLACE_ADVS=[
+  {fr:"ici",en:"here",ex:"Je travaille ici.",ipa:"[isi]",id:"pa0"},
+  {fr:"là",en:"there",ex:"Il est là.",ipa:"[la]",id:"pa1"},
+  {fr:"là-bas",en:"over there",ex:"Le restaurant est là-bas.",ipa:"[labɑ]",id:"pa2"},
+  {fr:"partout",en:"everywhere",ex:"Il y a des cafés partout à Paris.",ipa:"[paʁtu]",id:"pa3"},
+  {fr:"quelque part",en:"somewhere",ex:"Je veux habiter quelque part en France.",ipa:"[kɛlkə paʁ]",id:"pa4"},
+  {fr:"nulle part",en:"nowhere",ex:"Il ne va nulle part.",ipa:"[nylpaʁ]",id:"pa5"},
+  {fr:"près de",en:"near / close to",ex:"J'habite près de l'école.",ipa:"[pʁɛ d(ə)]",id:"pa6"},
+  {fr:"loin de",en:"far from",ex:"Il habite loin du centre-ville.",ipa:"[lwɛ̃ d(ə)]",id:"pa7"},
+  {fr:"à droite",en:"on the right",ex:"Le café est à droite.",ipa:"[a dʁwat]",id:"pa8"},
+  {fr:"à gauche",en:"on the left",ex:"L'école est à gauche.",ipa:"[a goʃ]",id:"pa9"},
+  {fr:"en face de",en:"opposite / facing",ex:"La banque est en face du marché.",ipa:"[ɑ̃ fas d(ə)]",id:"pa10"},
+  {fr:"au milieu de",en:"in the middle of",ex:"Il est au milieu de la salle.",ipa:"[o miljø d(ə)]",id:"pa11"}
+];
+
+const STORY_TXT="Je m'appelle Fatou Diallo et je suis médecin généraliste. D'abord, je me réveille à cinq heures trente parce que mes premières consultations commencent à sept heures. Je me prépare rapidement — je me lave, je m'habille et je prends un café. Ensuite, je consulte entre quinze et vingt patients par jour. C'est beaucoup, mais j'aime mon métier parce que j'aide les gens. Puis, à midi, je déjeune rapidement — souvent une salade ou un sandwich. Je ne mange pas de viande rouge parce que je surveille mon alimentation. Après le déjeuner, j'ai encore des consultations jusqu'à dix-huit heures. Enfin, le soir, je rentre chez moi, je dîne avec ma famille et je lis des dossiers médicaux. Je me couche tard — souvent à vingt-trois heures — mais je suis heureuse.";
+
+const STORY_QS=[
+  {fr:"Quelle est la profession de Fatou ?",en:"What is Fatou's profession?",type:'mcq',opts:["Enseignante","Médecin généraliste","Infirmière","Commerçante"],ans:1,fb:"✅ Fatou est médecin généraliste — GP / general practitioner."},
+  {fr:"Pourquoi se réveille-t-elle à cinq heures trente ?",en:"Why does she wake up at 5:30am?",type:'mcq',opts:["Parce qu'elle aime se lever tôt","Parce que ses consultations commencent à sept heures","Parce que le marché ouvre tôt","Parce qu'elle a des enfants"],ans:1,fb:"✅ 'Parce que mes premières consultations commencent à sept heures.' — classic cause connector!"},
+  {fr:"Combien de patients consulte-t-elle par jour ?",en:"How many patients does she see per day?",type:'mcq',opts:["5 à 10","10 à 15","15 à 20","Plus de 25"],ans:2,fb:"✅ 'Entre quinze et vingt patients par jour.'"},
+  {fr:"Quel connecteur introduit le repas du midi ?",en:"Which connector introduces the lunch break?",type:'mcq',opts:["D'abord","Mais","Puis","Enfin"],ans:2,fb:"✅ 'Puis, à midi, je déjeune...' — 'puis' introduces the next step in the sequence."},
+  {fr:"Pourquoi ne mange-t-elle pas de viande rouge ?",en:"Why doesn't she eat red meat?",type:'write',sc:"Parce qu'elle...",ans:"alimentation",h:"She watches something that begins with 'alim...'"},
+  {fr:"Vrai ou faux ? Fatou est malheureuse malgré sa vie difficile.",en:"True or false? Fatou is unhappy despite her hard life.",type:'tf',cor:false,fb:"❌ Faux ! She says 'je suis heureuse' — BUT it's introduced with 'mais': she's tired BUT happy. Classic 'mais' usage!"},
+  {fr:"Quel connecteur utilise-t-elle pour parler du soir ?",en:"Which connector does she use when talking about the evening?",type:'mcq',opts:["D'abord","Ensuite","Mais","Enfin"],ans:3,fb:"✅ 'Enfin, le soir, je rentre chez moi...' — 'enfin' marks the final step in a sequence."}
+];
+
+const CHUNK_QUIZ=[
+  {q:"___ je me lève, ___ je prends le café.",opts:[["D'abord","Ensuite"],["Mais","Parce que"],["Enfin","D'abord"],["Donc","Cependant"]],ans:0,fb:"✅ 'D'abord... ensuite...' — perfect sequence!"},
+  {q:"Je suis fatigué, ___ je travaille encore.",opts:[["d'abord","mais","donc","enfin"],["mais","donc","ensuite","d'abord"],["mais"],["donc"]],single:true,singans:"mais",fb:"✅ 'Mais' introduces contrast — I'm tired BUT I still work."},
+  {q:"Il ne vient pas ___ il est malade.",opts:[["mais","parce que","donc","d'abord"],["parce que"],["donc"],["ensuite"]],single:true,singans:"parce que",fb:"✅ 'Parce que' gives the reason — he's not coming BECAUSE he's sick."},
+  {q:"Elle est en retard, ___ elle court.",opts:[["parce que","donc","mais","alors"],["donc/alors"],["d'abord"],["ensuite"]],single:true,singans:"donc",fb:"✅ 'Donc' / 'alors' = therefore / so — consequence connector."},
+  {q:"___ je me lève à 6h, ___ je me prépare, ___ je pars.",opts:[["D'abord / Ensuite / Puis"],["Mais / Parce que / Donc"],["Enfin / Encore / Souvent"],["Car / Cependant / Aussi"]],ans:0,fb:"✅ D'abord → Ensuite → Puis — perfect 3-step sequence!"},
+  {q:"J'aime Paris. ___ , c'est cher.",opts:[["Cependant / Mais"],["D'abord"],["Parce que"],["Donc"]],ans:0,fb:"✅ 'Cependant' or 'Mais' introduce a contrasting idea — I love Paris, HOWEVER it's expensive."}
+];
+
+const MIRROR_SENTS=[
+  "D'abord, je me lève. Ensuite, je prends le café. Puis, je pars.",
+  "Je travaille beaucoup, mais je suis heureux parce que j'aime mon métier.",
+  "Il est tard, donc je me couche. Enfin, je dors bien.",
+  "Elle consulte souvent ses patients parce que la santé est importante.",
+  "D'abord, il analyse les plans. Ensuite, il supervise les ouvriers. Enfin, il résout les problèmes."
+];
+
+const INSTRS=[
+  {title:"Comment faire du café · How to make coffee",emoji:"☕",steps:[
+    {conn:"D'abord",fr:"mets de l'eau dans la bouilloire et fais-la bouillir.",en:"put water in the kettle and bring it to a boil.",spk:"D'abord, mets de l'eau dans la bouilloire et fais-la bouillir."},
+    {conn:"Ensuite",fr:"mets du café en poudre dans la cafetière.",en:"put ground coffee into the coffee maker.",spk:"Ensuite, mets du café en poudre dans la cafetière."},
+    {conn:"Puis",fr:"verse l'eau chaude sur le café et attends deux minutes.",en:"pour the hot water over the coffee and wait two minutes.",spk:"Puis, verse l'eau chaude sur le café et attends deux minutes."},
+    {conn:"Après",fr:"filtre le café dans une tasse.",en:"filter the coffee into a cup.",spk:"Après, filtre le café dans une tasse."},
+    {conn:"Enfin",fr:"ajoute du sucre ou du lait si tu veux, et déguste !",en:"add sugar or milk if you like, and enjoy!",spk:"Enfin, ajoute du sucre ou du lait si tu veux, et déguste !"}
+  ]},
+  {title:"Comment aller chez le médecin · How to go to the doctor",emoji:"🏥",steps:[
+    {conn:"D'abord",fr:"appelle le cabinet médical pour prendre un rendez-vous.",en:"call the medical practice to make an appointment.",spk:"D'abord, appelle le cabinet médical pour prendre un rendez-vous."},
+    {conn:"Ensuite",fr:"prépare ta carte d'identité et ton carnet de santé.",en:"prepare your ID card and your health booklet.",spk:"Ensuite, prépare ta carte d'identité et ton carnet de santé."},
+    {conn:"Puis",fr:"arrive à l'heure parce que le médecin a beaucoup de patients.",en:"arrive on time because the doctor has many patients.",spk:"Puis, arrive à l'heure parce que le médecin a beaucoup de patients."},
+    {conn:"Après",fr:"explique tes symptômes clairement au médecin.",en:"explain your symptoms clearly to the doctor.",spk:"Après, explique tes symptômes clairement au médecin."},
+    {conn:"Enfin",fr:"prends l'ordonnance et va à la pharmacie.",en:"take the prescription and go to the pharmacy.",spk:"Enfin, prends l'ordonnance et va à la pharmacie."}
+  ]},
+  {title:"Comment préparer une salade · How to make a salad",emoji:"🥗",steps:[
+    {conn:"D'abord",fr:"lave bien les légumes — les tomates, la laitue, les carottes.",en:"wash the vegetables well — tomatoes, lettuce, carrots.",spk:"D'abord, lave bien les légumes — les tomates, la laitue, les carottes."},
+    {conn:"Ensuite",fr:"coupe les légumes en petits morceaux.",en:"cut the vegetables into small pieces.",spk:"Ensuite, coupe les légumes en petits morceaux."},
+    {conn:"Puis",fr:"mets tous les légumes dans un grand saladier.",en:"put all the vegetables in a large salad bowl.",spk:"Puis, mets tous les légumes dans un grand saladier."},
+    {conn:"Après",fr:"ajoute de l'huile d'olive, du vinaigre et du sel.",en:"add olive oil, vinegar and salt.",spk:"Après, ajoute de l'huile d'olive, du vinaigre et du sel."},
+    {conn:"Enfin",fr:"mélange bien et sers immédiatement.",en:"mix well and serve immediately.",spk:"Enfin, mélange bien et sers immédiatement."}
+  ]}
+];
+
+const REORDER_EX=[
+  {items:["Enfin, je me couche à vingt-deux heures.","D'abord, je me réveille à six heures.","Puis, je prends le petit déjeuner.","Ensuite, je me lave et je m'habille.","Après, je pars au travail."],correct:[2,4,3,1,5]},
+];
+
+const ADV_EX=[
+  {s:"Elle arrive ___ au bureau. (always)",ans:"toujours",hint:"Always"},
+  {s:"Je mange ___ au restaurant. (sometimes)",ans:"parfois",hint:"Sometimes"},
+  {s:"Il habite ___ du centre-ville. (far from)",ans:"loin de",hint:"Far from"},
+  {s:"La boulangerie est ___ droite. (on the right)",ans:"à droite",hint:"On the right"},
+  {s:"Je ne vais ___ au marché le lundi. (never)",ans:"jamais",hint:"Never (with ne)"}
+];
+
+const DICT_DATA=[
+  {lv:"Level 1 — Connectors",items:[{tx:"parce que",h:"because — connector of cause"},{tx:"ensuite",h:"then / next — sequence connector"},{tx:"cependant",h:"however — contrast connector"},{tx:"donc",h:"so / therefore — consequence connector"}]},
+  {lv:"Level 2 — Short linked phrases",items:[{tx:"Je suis fatigué, mais je travaille.",h:"I am tired, but I work."},{tx:"D'abord, je mange. Ensuite, je pars.",h:"First, I eat. Then, I leave."},{tx:"Il est tard, donc je me couche.",h:"It is late, so I go to bed."}]},
+  {lv:"Level 3 — Full sentences",items:[{tx:"Je me lève tôt parce que je commence le travail à sept heures.",h:"I get up early because I start work at 7am."},{tx:"Elle aime son métier, mais elle est souvent épuisée le soir.",h:"She loves her job, but she is often exhausted in the evening."}]},
+  {lv:"Level 4 — Professional routine",items:[{tx:"D'abord, il analyse les plans. Ensuite, il supervise les ouvriers. Enfin, il résout les problèmes.",h:"First he analyses plans. Then he supervises workers. Finally he solves problems."}]},
+  {lv:"Level 5 — Story extract",items:[{tx:"Je me couche tard — souvent à vingt-trois heures — mais je suis heureuse.",h:"From Dr. Fatou's story: I go to bed late — often at 11pm — but I am happy."}]}
+];
+
+const FREE_STARTERS=[
+  "D'abord, je...",
+  "Ensuite, je...",
+  "Puis, je...",
+  "Après, je...",
+  "Enfin, je...",
+  "Je travaille/étudie parce que...",
+  "J'aime mon travail/école, mais...",
+  "Je suis souvent...",
+  "Parfois, je...",
+  "Cependant, je...",
+  "C'est pourquoi je...",
+  "Donc, je..."
+];
+
+const FINAL_QS=[
+  {q:"Which connector introduces a REASON?",opts:["D'abord","Ensuite","Parce que","Enfin"],ans:2},
+  {q:"'Il est tard, ___ je pars.'",opts:["d'abord","parce que","mais","donc"],ans:3},
+  {q:"Which adverb means 'always'?",opts:["parfois","souvent","toujours","jamais"],ans:2},
+  {q:"'Je suis fatigué, ___ je travaille encore.' (contrast)",opts:["donc","ensuite","mais","parce que"],ans:2},
+  {q:"Which adverb means 'far from'?",opts:["près de","là-bas","loin de","en face de"],ans:2},
+  {q:"Correct order: First → Next → Finally",opts:["Puis → D'abord → Enfin","D'abord → Ensuite → Enfin","Enfin → D'abord → Puis","Ensuite → Puis → D'abord"],ans:1},
+  {q:"'Il aime Paris. ___, c'est cher.'",opts:["Donc","Parce que","Cependant / Mais","D'abord"],ans:2},
+  {q:"'Souvent' goes AFTER the verb. Which is correct?",opts:["Je souvent mange.","Je mange souvent.","Souvent mange je.","Je mange et souvent."],ans:1},
+  {q:"'Ici' means:",opts:["there","over there","here","nowhere"],ans:2},
+  {q:"Which connector means 'SO / therefore'?",opts:["mais","car","donc","aussi"],ans:2}
+];
+
+const OPEN_QS=[
+  {q:"1. Décris ta routine du matin en 3 phrases. Utilise d'abord, ensuite et puis.",en:"Describe your morning routine in 3 sentences using d'abord, ensuite and puis.",ph:"D'abord, je... Ensuite, je... Puis, je..."},
+  {q:"2. Parle de ton métier ou de tes études. Utilise parce que et mais.",en:"Talk about your job or studies using parce que and mais.",ph:"Je... parce que... mais..."},
+  {q:"3. Donne 3 instructions pour faire quelque chose. Commence par d'abord, ensuite, enfin.",en:"Give 3 instructions for doing something. Use d'abord, ensuite, enfin.",ph:"D'abord... Ensuite... Enfin..."}
+];
+
+const LINKS_WORDS=['d\'abord','ensuite','puis','après','enfin','mais','parce que','car','donc','alors','cependant','de plus','aussi','et','ou','souvent','parfois','toujours','jamais','maintenant','tard','tôt'];
+
+// MOOD
+function selMood(w,btn,e){const id=w==='s'?'mSRow':'mERow';document.getElementById(id).querySelectorAll('.moodBtn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');if(w==='s')mS=e;else mE=e;}
+
+// START
+function startLesson(){const n=document.getElementById('wName').value.trim();const e=document.getElementById('wEmail').value.trim();let ok=true;if(!n){document.getElementById('wName').classList.add('werr');document.getElementById('wNE').style.display='block';ok=false;}else{document.getElementById('wName').classList.remove('werr');document.getElementById('wNE').style.display='none';}if(!e||!e.includes('@')){document.getElementById('wEmail').classList.add('werr');document.getElementById('wEE').style.display='block';ok=false;}else{document.getElementById('wEmail').classList.remove('werr');document.getElementById('wEE').style.display='none';}if(!ok)return;sN=n;sE=e;document.getElementById('wModal').style.display='none';document.getElementById('dictFab').style.display='flex';buildUI();showCoach('Welcome, '+sN.split(' ')[0]+'! 🔗 Day 12 — today you become a French storyteller. Let\'s link it all together!',9000);}
+
+// NAV
+function goSec(n){document.getElementById('sec'+curSec).classList.remove('show');curSec=n;const s=document.getElementById('sec'+n);if(s)s.classList.add('show');window.scrollTo({top:0,behavior:'smooth'});updDots();updProg();const msgs={1:"🧑‍⚕️ Five professionals, five routines — spot the linking words in each story!",2:"🔗 Linking words are the secret of TEF fluency. Own each chunk before moving on!",3:"📋 Step-by-step instructions in French — the key to sequenced storytelling!",4:"🕐 Adverbs of time and place — they go AFTER the verb in French (unlike English)!",5:"📖 Listen to Dr. Fatou. Count the connectors. Answer in French!",6:"🎧 Dictation — type exactly what you hear. Read Coach Linda's corrections carefully!",7:"🏆 Final push! Timed copy, storytelling, quiz. Use ALL today's connector vocabulary!"};if(msgs[n])showCoach(msgs[n],6500);}
+function buildDots(){document.getElementById('dotsW').innerHTML=[1,2,3,4,5,6,7].map(i=>`<div class="dot${i===1?' active':''}" id="dot${i}" onclick="goSec(${i})">${i}</div>`).join('');}
+function updDots(){for(let i=1;i<=7;i++){const d=document.getElementById('dot'+i);if(d)d.className='dot'+(i<curSec?' done':i===curSec?' active':'');}}
+function buildPS(){document.getElementById('pSegs').innerHTML=[1,2,3,4,5,6,7].map(i=>`<div class="pSeg" id="ps${i}"></div>`).join('');}
+function updProg(){for(let i=1;i<=7;i++){const s=document.getElementById('ps'+i);if(s)s.className='pSeg'+(i<curSec?' done':i===curSec?' active':'');}}
+
+// PROFESSIONALS
+function renderProfCards(){
+  document.getElementById('profCards').innerHTML=PROFESSIONALS.map(function(p,i){
+    var stxt=PROF_SPK[i];
+    var div=document.createElement('div');
+    div.className='profCard '+p.color;
+    div.innerHTML=
+      '<div style="font-size:1.6rem;margin-bottom:5px">'+p.emoji+'</div>'
+      +'<div class="profName">'+p.name+'</div>'
+      +'<div class="profRole">'+p.role+'</div>'
+      +'<div class="profTxt">'+p.fr+'</div>'
+      +'<div class="profRevBtn" data-idx="'+i+'" style="font-size:.68rem;color:var(--mg);cursor:pointer;margin:6px 0;font-weight:700">🇬🇧 Show English</div>'
+      +'<div class="profEn" style="display:none;font-size:.76rem;color:var(--mut);font-style:italic;line-height:1.65;background:var(--bg3);padding:8px;border-radius:8px;margin-bottom:7px">'+p.en+'</div>'
+      +'<div class="audRow" style="gap:4px;margin-top:4px">'
+      +'<button class="bBl_ profSpk" data-idx="'+i+'" style="min-height:30px;font-size:.68rem;padding:0 10px">🔊</button>'
+      +'<button class="bOut profSpkSlow" data-idx="'+i+'" style="min-height:30px;font-size:.68rem;padding:0 9px">🐢</button>'
+      +'<button class="bRec" id="pr'+i+'r" style="min-height:30px;font-size:.68rem;padding:0 9px">🎤</button>'
+      +'<button class="bPb" id="pr'+i+'p" style="min-height:30px;font-size:.68rem;padding:0 9px">▶️</button>'
+      +'</div>';
+    return div.outerHTML;
+  }).join('');
+  // Attach events via delegation (no inline onclick with quotes)
+  document.getElementById('profCards').addEventListener('click',function(ev){
+    var btn=ev.target;
+    if(btn.classList.contains('profRevBtn')){
+      var en=btn.nextElementSibling;
+      en.style.display=en.style.display==='none'?'block':'none';
+      btn.textContent=en.style.display==='block'?'🇫🇷 Hide English':'🇬🇧 Show English';
+    }
+    if(btn.classList.contains('profSpk')){spk(PROF_SPK[btn.dataset.idx],btn);}
+    if(btn.classList.contains('profSpkSlow')){spk(PROF_SPK[btn.dataset.idx],btn,.62);}
+    if(btn.id&&btn.id.match(/^pr\d+r$/)){dRec(btn.id,btn.id.replace('r','p'));}
+    if(btn.id&&btn.id.match(/^pr\d+p$/)){pBlob(btn.id);}
+  });
+}
+
+function renderProfQuiz(){const qs=[{q:"What does 'métier' mean?",opts:["hobby","job/profession","doctor","patient"],ans:1},{q:"Which professional works at the market?",opts:["Emma","Kwame","Aisha","Pierre"],ans:2},{q:"'Elle prescrit des médicaments' — what does prescrit mean?",opts:["she diagnoses","she prescribes","she operates","she treats"],ans:1},{q:"Which connector does Pierre use for bedtime?",opts:["D'abord","Parce que","Enfin","Puis"],ans:2},{q:"What does 'ma famille me manque' mean for Kwame?",opts:["I don't like my family","I miss my family","My family is near","My family calls me"],ans:1}];document.getElementById('profQuiz').innerHTML=qs.map((q,i)=>`<div class="mcqW"><div style="font-size:.59rem;font-weight:700;color:var(--bl);text-transform:uppercase;margin-bottom:6px;font-family:'Josefin Sans',sans-serif">Q${i+1}</div><div class="mcqQ">${q.q}</div>${q.opts.map((o,j)=>`<div class="mcqO" id="pq${i}_${j}" onclick="selPQ(${i},${j},${q.ans})"><div style="width:20px;height:20px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:.59rem;font-weight:800;flex-shrink:0;color:var(--mut)">${String.fromCharCode(65+j)}</div>${o}</div>`).join('')}<div class="mcqFb" id="pqf${i}"></div></div>`).join('');}
+function selPQ(qi,oi,ans){if(profDone[qi]!==undefined)return;profDone[qi]=oi;const ok=oi===ans;document.querySelectorAll(`[id^="pq${qi}_"]`).forEach((el,j)=>{el.classList.add('dis');if(j===ans)el.classList.add('co');else if(j===oi&&!ok)el.classList.add('wo');});const fb=document.getElementById('pqf'+qi);fb.className='mcqFb show';fb.style.cssText=ok?'background:rgba(26,122,80,.1);color:var(--gn)':'background:var(--mgb);color:var(--mg)';fb.textContent=ok?'✅ Correct!':'💡 Re-read the professional\'s story.';if(ok)confetti();}
+function checkProfQuiz(){const tot=Object.keys(profDone).filter(i=>profDone[i]===[1,2,1,2,1][i]).length;document.getElementById('profScoreN').textContent=tot+'/5';document.getElementById('profScore').classList.add('show');showCoach(tot>=3?'🎉 Great professional vocabulary!':'💡 Re-read the stories and spot the linking words!',4000);if(tot>=4)confetti();}
+function resetProfQuiz(){profDone={};renderProfQuiz();document.getElementById('profScore').classList.remove('show');}
+
+// CHUNKS
+function renderChunks(){
+  const render=(data,id)=>document.getElementById(id).innerHTML=data.map((c,i)=>`<div class="chunkCard ${c.col}" onclick="this.classList.toggle('open')"><div class="chunkFr" style="color:var(--${c.col})">${c.fr}</div><div class="revToggle" onclick="event.stopPropagation();const e=this.nextElementSibling;e.classList.toggle('rev');this.textContent=e.classList.contains('rev')?'🇫🇷 Hide':'🇬🇧 Show English'">🇬🇧 Show English</div><div class="chunkEn">${c.en}</div><div class="chunkEx">${c.ex}<div class="audRow" style="gap:3px;margin-top:6px"><button class="bBl_" style="min-height:28px;font-size:.65rem;padding:0 9px" onclick="event.stopPropagation();spk('${c.ex}',this)">🔊</button><button class="bRec" style="min-height:28px;font-size:.65rem;padding:0 8px" id="ch${id}r${i}" onclick="event.stopPropagation();dRec('ch${id}r${i}','ch${id}p${i}')">🎤</button><button class="bPb" style="min-height:28px;font-size:.65rem;padding:0 8px" id="ch${id}p${i}" onclick="event.stopPropagation();pBlob('ch${id}p${i}')">▶️</button></div></div></div>`).join('');
+  render(SEQ_CHUNKS,'seqChunks');render(LOGIC_CHUNKS,'logicChunks');render(ADD_CHUNKS,'addChunks');
+}
+function renderChunkQuiz(){document.getElementById('chunkQuiz').innerHTML=CHUNK_QUIZ.map((q,i)=>`<div class="mcqW"><div style="font-size:.59rem;font-weight:700;color:var(--bl);text-transform:uppercase;margin-bottom:6px;font-family:'Josefin Sans',sans-serif">Q${i+1}</div><div class="mcqQ" style="font-family:'Libre Baskerville',serif;font-style:italic">"${q.q}"</div><div style="font-size:.73rem;color:var(--mut);margin-bottom:8px">Choose the best option(s):</div>${q.opts.map((o,j)=>`<div class="mcqO" id="cq${i}_${j}" onclick="selCQ(${i},${j})"><div style="width:20px;height:20px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:.59rem;font-weight:800;flex-shrink:0;color:var(--mut)">${String.fromCharCode(65+j)}</div>${Array.isArray(o)?o.join(' / '):o}</div>`).join('')}<div class="mcqFb" id="cqf${i}"></div></div>`).join('');}
+function selCQ(qi,oi){if(chunkDone[qi]!==undefined)return;chunkDone[qi]=oi;const ok=oi===CHUNK_QUIZ[qi].ans;document.querySelectorAll(`[id^="cq${qi}_"]`).forEach((el,j)=>{el.classList.add('dis');if(j===CHUNK_QUIZ[qi].ans)el.classList.add('co');else if(j===oi&&!ok)el.classList.add('wo');});const fb=document.getElementById('cqf'+qi);fb.className='mcqFb show';fb.style.cssText=ok?'background:rgba(26,122,80,.1);color:var(--gn)':'background:var(--blb);color:var(--bl)';fb.innerHTML=CHUNK_QUIZ[qi].fb;if(ok)confetti();}
+function checkChunkQuiz(){const tot=Object.keys(chunkDone).filter(i=>chunkDone[i]===CHUNK_QUIZ[i].ans).length;document.getElementById('cqScoreN').textContent=tot+'/6';document.getElementById('cqScore').classList.add('show');showCoach(tot>=4?'🔗 Excellent connector knowledge!':'💡 Review the chunk cards and try again.',4000);if(tot>=5)confetti();}
+function resetChunkQuiz(){chunkDone={};renderChunkQuiz();document.getElementById('cqScore').classList.remove('show');}
+function renderMirror(){
+  document.getElementById('mirrorSents').innerHTML=MIRROR_SENTS.map(function(s,i){
+    return '<div style="background:var(--bg3);border:1.5px solid var(--bdr2);border-radius:var(--rsm);padding:11px;margin-bottom:8px">'
+      +'<div style="font-size:.87rem;color:var(--txt);font-family:Libre Baskerville,serif;line-height:1.65;margin-bottom:7px">'+s+'</div>'
+      +'<div class="audRow" style="gap:4px">'
+      +'<button class="bBl_ mirListen" data-idx="'+i+'" style="min-height:32px;font-size:.7rem">🔊 Listen</button>'
+      +'<button class="bOut mirSlow" data-idx="'+i+'" style="min-height:32px;font-size:.7rem">🐢 Slow</button>'
+      +'<button class="bRec mirRec" data-idx="'+i+'" id="mr'+i+'r" style="min-height:32px;font-size:.7rem">🎤 Repeat</button>'
+      +'<button class="bPb mirPb" data-idx="'+i+'" id="mr'+i+'p" style="min-height:32px;font-size:.7rem">▶️</button>'
+      +'</div></div>';
+  }).join('');
+  document.getElementById('mirrorSents').addEventListener('click',function(ev){
+    var btn=ev.target.closest('button');if(!btn)return;
+    var idx=btn.dataset.idx;
+    if(btn.classList.contains('mirListen'))spk(MIRROR_SPK[idx],btn);
+    if(btn.classList.contains('mirSlow'))spk(MIRROR_SPK[idx],btn,.62);
+    if(btn.classList.contains('mirRec'))dRec('mr'+idx+'r','mr'+idx+'p');
+    if(btn.classList.contains('mirPb'))pBlob('mr'+idx+'p');
+  });
+}
+
+function renderInstrs(){
+  var sections='';
+  INSTRS.forEach(function(instr,si){
+    var html='<div style="margin-bottom:14px"><div class="badge bMg">'+instr.emoji+' '+instr.title+'</div><div class="stepsWrap">';
+    instr.steps.forEach(function(step,i){
+      var idx=si*5+i;
+      html+='<div class="stepRow"><div class="stepNum">'+(i+1)+'</div><div style="flex:1">'
+        +'<div class="stepConn">'+step.conn+' :</div>'
+        +'<div class="stepFr">'+step.fr+'</div>'
+        +'<button class="isRevBtn" data-si="'+si+'" data-i="'+i+'" style="font-size:.68rem;color:var(--mg);cursor:pointer;margin-top:3px;font-weight:700;background:none;border:none;padding:0;cursor:pointer">🇬🇧 Show English</button>'
+        +'<div class="stepEn" id="isen'+si+'_'+i+'">'+step.en+'</div>'
+        +'<div class="audRow" style="gap:3px;margin-top:5px">'
+        +'<button class="bBl_ isSpk" data-idx="'+idx+'" style="min-height:27px;font-size:.63rem;padding:0 8px">🔊</button>'
+        +'<button class="bOut isSlow" data-idx="'+idx+'" style="min-height:27px;font-size:.63rem;padding:0 7px">🐢</button>'
+        +'<button class="bRec isRec" data-si="'+si+'" data-i="'+i+'" id="ins'+si+'_'+i+'r" style="min-height:27px;font-size:.63rem;padding:0 7px">🎤</button>'
+        +'<button class="bPb isPb" data-si="'+si+'" data-i="'+i+'" id="ins'+si+'_'+i+'p" style="min-height:27px;font-size:.63rem;padding:0 7px">▶️</button>'
+        +'</div></div></div>';
+    });
+    html+='</div></div>';
+    sections+=html;
+  });
+  document.getElementById('instrSections').innerHTML=sections;
+  document.getElementById('instrSections').addEventListener('click',function(ev){
+    var btn=ev.target.closest('button');if(!btn)return;
+    if(btn.classList.contains('isRevBtn')){
+      var si=btn.dataset.si,i=btn.dataset.i;
+      var en=document.getElementById('isen'+si+'_'+i);
+      en.classList.toggle('show');
+      btn.textContent=en.classList.contains('show')?'🇫🇷 Hide English':'🇬🇧 Show English';
+    }
+    if(btn.classList.contains('isSpk'))spk(STEP_SPK[btn.dataset.idx],btn);
+    if(btn.classList.contains('isSlow'))spk(STEP_SPK[btn.dataset.idx],btn,.62);
+    if(btn.classList.contains('isRec')){var si=btn.dataset.si,i=btn.dataset.i;dRec('ins'+si+'_'+i+'r','ins'+si+'_'+i+'p');}
+    if(btn.classList.contains('isPb')){var si=btn.dataset.si,i=btn.dataset.i;pBlob('ins'+si+'_'+i+'p');}
+  });
+}
+
+function renderReorder(){
+  var ex=REORDER_EX[0];
+  var shuf=[...ex.items].map(function(t,i){return {t:t,i:i};}).sort(function(){return Math.random()-.5;});
+  window._roShuf=shuf;
+  window._roTexts=shuf.map(function(item){return item.t;});
+  document.getElementById('reorderEx').innerHTML=shuf.map(function(item,i){
+    return '<div style="display:flex;gap:8px;align-items:center;background:var(--bg2);border:1.5px solid var(--bdr2);border-radius:var(--rsm);padding:10px;margin-bottom:7px">'
+      +'<input class="flInp" id="ro'+i+'" type="number" min="1" max="5" placeholder="?" style="max-width:50px;text-align:center">'
+      +'<div style="font-size:.84rem;color:var(--txt);font-family:Libre Baskerville,serif;flex:1">'+item.t+'</div>'
+      +'<button class="bBl_" style="min-height:30px;font-size:.67rem;padding:0 9px" onclick="spk(window._roTexts['+i+'],this)">🔊</button>'
+      +'</div>';
+  }).join('');
+}
+function renderSeqBuilder(){
+  var connectors=["D’abord","Ensuite","Puis","Après","Enfin"];
+  var html='';
+  connectors.forEach(function(conn,i){
+    html+='<div class="seqRow">'
+      +'<div class="seqConn">'+conn+'</div>'
+      +'<textarea class="seqInp" id="sb'+i+'" placeholder="...write what happens (French verbs)..." rows="2"></textarea>'
+      +'<button class="bBl_ sbSpk" data-idx="'+i+'" style="min-height:34px;padding:0 11px;font-size:.68rem;margin-top:4px">🔊</button>'
+      +'</div>';
+  });
+  document.getElementById('seqBuildWrap').innerHTML=html;
+  document.getElementById('seqBuildWrap').addEventListener('click',function(ev){
+    var btn=ev.target.closest('button');if(!btn)return;
+    if(btn.classList.contains('sbSpk')){
+      var idx=btn.dataset.idx;
+      var t=document.getElementById('sb'+idx);
+      if(t&&t.value)spk(t.value,btn);
+    }
+  });
+}
+
+function getSeqText(){return['D\'abord','Ensuite','Puis','Après','Enfin'].map((c,i)=>{const v=document.getElementById('sb'+i)?.value.trim();return v?c+', '+v+'.':null;}).filter(Boolean).join(' ');}
+async function checkSeqWriting(){const txt=getSeqText();if(!txt||txt.split(' ').length<10){showCoach('💡 Write at least 3 steps (10+ words) before getting feedback!',4000);return;}const c=document.getElementById('seqCoach');const ct=document.getElementById('seqCoachTxt');c.classList.add('show');ct.innerHTML='<div class="cfbLoad">👩🏾‍🏫 Checking your instructions...</div>';try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:AM,max_tokens:300,messages:[{role:'user',content:`Coach Linda reviewing A0-A1 French student step-by-step instructions using sequence connectors (d'abord, ensuite, puis, après, enfin): "${txt}". Check: (1) correct verb forms used (ER endings, pronouns, imperatives if used) (2) correct connector word used in each step (3) logic of sequence makes sense (4) accent marks correct. Give warm Socratic feedback — praise the structure specifically, identify 1-2 grammar issues and guide correction gently showing the right form and WHY. Keep language natural. Max 4 sentences. English.`}]})});const d=await r.json();ct.innerHTML='<p>'+(d.content?.find(c=>c.type==='text')?.text||'Good structure!')+'</p>';}catch(e){ct.innerHTML='<p>Check: correct verb endings, and make sure each step logically follows the previous one. Is your sequence clear?</p>';}}
+
+// ADVERBS
+function renderTimeAdvCards(){
+  document.getElementById('timeAdvCards').innerHTML=TIME_ADVS.map(function(v,i){
+    return '<div class="advCard taCard" data-idx="'+i+'" style="cursor:pointer">'
+      +'<span class="advFr">'+v.fr+'</span>'
+      +'<span class="advEn" id="'+v.id+'">'+v.en+'</span>'
+      +'<span class="advEx" id="'+v.id+'ex">'+v.ex+'</span>'
+      +'<span class="revToggle taRev" data-id="'+v.id+'" style="font-size:.61rem;color:var(--mg);cursor:pointer;font-weight:700;display:block">🇬🇧 Reveal</span>'
+      +'<div class="audRow" style="justify-content:center;margin-top:4px;gap:3px">'
+      +'<button class="bBl_ taSpk" data-idx="'+i+'" style="min-height:26px;padding:0 7px;font-size:.6rem">🔊</button>'
+      +'<button class="bRec taRec" data-idx="'+i+'" id="ta'+i+'r" style="min-height:26px;padding:0 6px;font-size:.6rem">🎤</button>'
+      +'<button class="bPb taPb" data-idx="'+i+'" id="ta'+i+'p" style="min-height:26px;padding:0 6px;font-size:.6rem">▶️</button>'
+      +'</div></div>';
+  }).join('');
+  document.getElementById('timeAdvCards').addEventListener('click',function(ev){
+    var btn=ev.target.closest('button,span.revToggle,.advCard');if(!btn)return;
+    var idx=btn.dataset.idx;
+    if(btn.classList.contains('taSpk'))spk(TIME_ADVS[idx].fr+'. '+TIME_ADVS[idx].ex,btn);
+    if(btn.classList.contains('taRec'))dRec('ta'+idx+'r','ta'+idx+'p');
+    if(btn.classList.contains('taPb'))pBlob('ta'+idx+'p');
+    if(btn.classList.contains('taRev')){var id=btn.dataset.id;revAdv(id,id+'ex',btn);}
+    if(btn.classList.contains('taCard')&&!btn.closest('button,span.revToggle')){spk(TIME_ADVS[btn.dataset.idx].fr+'. '+TIME_ADVS[btn.dataset.idx].ex,null);}
+  });
+}
+
+function renderPlaceAdvCards(){
+  document.getElementById('placeAdvCards').innerHTML=PLACE_ADVS.map(function(v,i){
+    return '<div class="advCard paCard" data-idx="'+i+'" style="cursor:pointer">'
+      +'<span class="advFr" style="color:var(--mg)">'+v.fr+'</span>'
+      +'<span class="advEn" id="'+v.id+'">'+v.en+'</span>'
+      +'<span class="advEx" id="'+v.id+'ex">'+v.ex+'</span>'
+      +'<span class="revToggle paRev" data-id="'+v.id+'" style="font-size:.61rem;color:var(--mg);cursor:pointer;font-weight:700;display:block">🇬🇧 Reveal</span>'
+      +'<div class="audRow" style="justify-content:center;margin-top:4px;gap:3px">'
+      +'<button class="bMg_ paSpk" data-idx="'+i+'" style="min-height:26px;padding:0 7px;font-size:.6rem">🔊</button>'
+      +'<button class="bRec paRec" data-idx="'+i+'" id="pa'+i+'r" style="min-height:26px;padding:0 6px;font-size:.6rem">🎤</button>'
+      +'<button class="bPb paPb" data-idx="'+i+'" id="pa'+i+'p" style="min-height:26px;padding:0 6px;font-size:.6rem">▶️</button>'
+      +'</div></div>';
+  }).join('');
+  document.getElementById('placeAdvCards').addEventListener('click',function(ev){
+    var btn=ev.target.closest('button,span.revToggle');if(!btn)return;
+    var idx=btn.dataset.idx;
+    if(btn.classList.contains('paSpk'))spk(PLACE_ADVS[idx].fr+'. '+PLACE_ADVS[idx].ex,btn);
+    if(btn.classList.contains('paRec'))dRec('pa'+idx+'r','pa'+idx+'p');
+    if(btn.classList.contains('paPb'))pBlob('pa'+idx+'p');
+    if(btn.classList.contains('paRev')){var id=btn.dataset.id;revAdv(id,id+'ex',btn);}
+  });
+}
+
+function revAdv(id,exId,btn){const el=document.getElementById(id);const ex=document.getElementById(exId);el.classList.toggle('rev');ex.classList.toggle('rev');btn.textContent=el.classList.contains('rev')?'🇫🇷 Hide':'🇬🇧 Reveal';}
+function revAllAdv(pfx){document.querySelectorAll(`[id^="${pfx}"]`).forEach(el=>{if(!el.id.includes('ex'))el.classList.add('rev');else el.classList.add('rev');});}
+function renderAdvEx(){document.getElementById('advEx').innerHTML=ADV_EX.map((e,i)=>`<div style="background:var(--bg2);border:1.5px solid var(--bdr2);border-radius:var(--rsm);padding:11px;margin-bottom:9px"><div style="font-size:.59rem;font-weight:700;color:var(--bl);text-transform:uppercase;margin-bottom:4px;font-family:'Josefin Sans',sans-serif">Hint: ${e.hint}</div><div style="font-size:.87rem;color:var(--txt);font-family:'Libre Baskerville',serif;line-height:2">${e.s.replace('___','<input class="flInp" id="adv'+i+'" placeholder="..." autocomplete="off" style="min-width:100px">')}</div></div>`).join('');}
+function checkAdvEx(){let ok=0;ADV_EX.forEach((e,i)=>{const inp=document.getElementById('adv'+i);const v=(inp?.value||'').trim().toLowerCase();const g=v===e.ans||v===e.ans.replace(' ','');inp?.classList.toggle('ok',g);inp?.classList.toggle('bad',!g);if(g)ok++;});const fb=document.getElementById('advExFb');fb.style.display='block';fb.style.cssText=ok>=3?'background:rgba(26,122,80,.1);color:var(--gn)':'background:var(--mgb);color:var(--mg)';fb.innerHTML=ok+'/'+ADV_EX.length+' correct. '+(ok===ADV_EX.length?'🎉 Perfect adverb placement!':'Answers: '+ADV_EX.map(e=>'<em>'+e.ans+'</em>').join(', '));if(ok===ADV_EX.length)confetti();}
+function resetAdvEx(){ADV_EX.forEach((_,i)=>{const inp=document.getElementById('adv'+i);if(inp){inp.value='';inp.className='flInp';}});document.getElementById('advExFb').style.display='none';}
+
+// STORY
+function checkConnCount(){const v=parseInt(document.getElementById('connCount').value);const correct=9;const close=Math.abs(v-correct)<=1;const fb=document.getElementById('connFb');fb.style.color=close?'var(--gn)':'var(--mg)';fb.textContent=close?`✅ Close! There are ${correct} linking words: d'abord, parce que (×3), ensuite, mais (×2), puis, après, enfin.`:`💡 Try again — count ALL: d'abord, parce que, ensuite, mais, puis, après, enfin. There are ${correct} total.`;}
+function renderStoryQs(){document.getElementById('storyQs').innerHTML=STORY_QS.map((q,i)=>{const aud=`<button class="bBl_" style="min-height:28px;font-size:.67rem;padding:0 10px;margin-bottom:7px" onclick="spk('${q.fr}',this)">🔊 Hear question</button>`;if(q.type==='mcq')return`<div class="mcqW"><div class="mcqFrQ">${q.fr}</div><div class="mcqEnQ">${q.en}</div>${aud}${q.opts.map((o,j)=>`<div class="mcqO" id="sq${i}_${j}" onclick="selSQ(${i},${j},${q.ans})"><div style="width:20px;height:20px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:.59rem;font-weight:800;flex-shrink:0;color:var(--mut)">${String.fromCharCode(65+j)}</div>${o}</div>`).join('')}<div class="mcqFb" id="sqf${i}"></div></div>`;if(q.type==='tf')return`<div class="mcqW"><div class="mcqFrQ">${q.fr}</div><div class="mcqEnQ">${q.en}</div>${aud}<div class="mcqO" id="sqt${i}" onclick="selSQTF(${i},true)">✅ Vrai / True</div><div class="mcqO" id="sqff${i}" onclick="selSQTF(${i},false)">❌ Faux / False</div><div class="mcqFb" id="sqtf${i}"></div></div>`;if(q.type==='write')return`<div class="mcqW"><div class="mcqFrQ">${q.fr}</div><div class="mcqEnQ">${q.en}</div>${aud}<div style="font-size:.7rem;color:var(--bl);font-style:italic;margin-bottom:6px;background:var(--blb);padding:4px 9px;border-radius:6px">${q.sc}</div><textarea class="txInp" id="sww${i}" rows="2" placeholder="Écrivez ici..."></textarea><div id="swf${i}" style="display:none;margin-top:5px;font-size:.76rem;font-weight:600"></div></div>`;return '';}).join('');}
+function selSQ(qi,oi,ans){if(storyDone['m'+qi]!==undefined)return;storyDone['m'+qi]=oi;const ok=oi===ans;document.querySelectorAll(`[id^="sq${qi}_"]`).forEach((el,j)=>{el.classList.add('dis');if(j===ans)el.classList.add('co');else if(j===oi&&!ok)el.classList.add('wo');});const fb=document.getElementById('sqf'+qi);fb.className='mcqFb show';fb.style.cssText=ok?'background:rgba(26,122,80,.1);color:var(--gn)':'background:var(--mgb);color:var(--mg)';fb.innerHTML=STORY_QS[qi].fb;if(ok)confetti();}
+function selSQTF(qi,ans){if(storyDone['t'+qi]!==undefined)return;storyDone['t'+qi]=ans;const ok=ans===STORY_QS[qi].cor;[document.getElementById('sqt'+qi),document.getElementById('sqff'+qi)].forEach(el=>el&&el.classList.add('dis'));(STORY_QS[qi].cor?document.getElementById('sqt'+qi):document.getElementById('sqff'+qi))?.classList.add('co');if(!ok)(ans?document.getElementById('sqt'+qi):document.getElementById('sqff'+qi))?.classList.add('wo');const fb=document.getElementById('sqtf'+qi);if(fb){fb.className='mcqFb show';fb.style.cssText=ok?'background:rgba(26,122,80,.1);color:var(--gn)':'background:var(--mgb);color:var(--mg)';fb.innerHTML=STORY_QS[qi].fb;}if(ok)confetti();}
+function checkStoryQs(){let tot=0;STORY_QS.forEach((q,i)=>{if(q.type==='mcq'&&storyDone['m'+i]===q.ans)tot++;if(q.type==='tf'&&storyDone['t'+i]===q.cor)tot++;if(q.type==='write'){const v=(document.getElementById('sww'+i)?.value||'').toLowerCase();const ok=v.includes(q.ans);const fb=document.getElementById('swf'+i);if(fb){fb.style.display='block';fb.style.color=ok?'var(--gn)':'var(--mg)';fb.textContent=ok?'✅ Key word found!':'💡 Include: "'+q.ans+'"';}if(ok)tot++;}});storySc=Math.round((tot/STORY_QS.length)*100);document.getElementById('storyScoreN').textContent=tot+'/'+STORY_QS.length;document.getElementById('storyScore').classList.add('show');if(storySc<65){document.getElementById('gate5').classList.add('show');showCoach('💡 Re-read the story and focus on the linking word clues!',5000);}else{showCoach('📖 Story comprehension: '+storySc+'%! Excellent!',4000);if(storySc>=80)confetti();}}
+function resetStoryQs(){storyDone={};renderStoryQs();document.getElementById('storyScore').classList.remove('show');document.getElementById('gate5').classList.remove('show');}
+
+// DICTATION
+function renderDictation(){DICT_DATA.forEach((lv,li)=>{const el=document.getElementById('dict'+(li+1));if(!el)return;el.innerHTML=lv.items.map((item,i)=>`<div class="dictItem"><div class="dictLvl">${lv.lv}</div><div class="audRow" style="margin-bottom:8px"><button class="bBl_" style="min-height:34px;font-size:.73rem" onclick="spk('${item.tx.replace(/'/g,"\\'")}',this)">🔊 Listen</button><button class="bOut" style="min-height:34px;font-size:.73rem" onclick="spk('${item.tx.replace(/'/g,"\\'")}',this,.6)">🐢 Slow</button></div><input class="dictInp" type="text" id="di${li}_${i}" placeholder="Type exactly what you hear — include accents!" autocorrect="off" autocomplete="off" spellcheck="false"><div class="dictFb" id="df${li}_${i}"></div><div class="dictReveal" id="dr${li}_${i}">${item.tx}<br><span style="font-size:.73rem;color:var(--mut)">${item.h}</span></div><div class="dictCorr" id="dc${li}_${i}"></div><div class="audRow" style="gap:5px;margin-top:6px"><button class="bBl_" style="min-height:32px;font-size:.72rem" onclick="checkDict(${li},${i})">✅ Check</button><button class="bOut" style="min-height:32px;font-size:.72rem" onclick="document.getElementById('dr${li}_${i}').classList.toggle('show')">👁 Reveal</button><button class="redoB" style="min-height:32px" onclick="resetDictItem(${li},${i})">🔄</button></div></div>`).join('');});}
+function checkDict(li,i){const inp=document.getElementById('di'+li+'_'+i);const v=inp.value.trim().toLowerCase();const ans=DICT_DATA[li].items[i].tx.toLowerCase();const ratio=mRatio(v,ans);const ok=ratio>=0.82;inp.className='dictInp '+(ok?'ok':'bad');const fb=document.getElementById('df'+li+'_'+i);fb.className='dictFb show';fb.style.cssText=ok?'background:rgba(26,122,80,.1);color:var(--gn)':'background:var(--mgb);color:var(--mg)';const diffs=findAccs(v,ans);const corr=document.getElementById('dc'+li+'_'+i);if(ok){fb.textContent='✅ '+Math.round(ratio*100)+'% accuracy — perfect!';confetti();}else{fb.innerHTML='❌ '+Math.round(ratio*100)+'% — Correct: <strong>'+DICT_DATA[li].items[i].tx+'</strong>'+(diffs?' · Missing accents: '+diffs:'');corr.className='dictCorr show';corr.innerHTML='<strong>🔍 Grammar note:</strong> '+getGramNote(ans);};}
+function getGramNote(ans){if(ans.includes('parce que'))return '"Parce que" is a subordinating conjunction — it introduces a reason. It is always 2 words, not one!';if(ans.includes('ensuite'))return '"Ensuite" is an adverb — it follows the comma after the previous clause. No capital unless starting the sentence.';if(ans.includes("d'abord"))return '"D\'abord" = de + abord. The apostrophe replaces the e of \'de\'. Always write with the apostrophe.';if(ans.includes('donc'))return '"Donc" is a coordinating conjunction — it introduces a consequence or result. Note: no accent on \'o\'.';if(ans.includes('cependant'))return '"Cependant" is formal for "however" — used in writing. It often starts a new sentence after a full stop.';return 'Check: are all accents correct (é, è, à, ê)? Are apostrophes in place (je → j\' before vowel)?';}
+function resetDictItem(li,i){document.getElementById('di'+li+'_'+i).value='';document.getElementById('df'+li+'_'+i).classList.remove('show');document.getElementById('di'+li+'_'+i).className='dictInp';document.getElementById('dc'+li+'_'+i).className='dictCorr';}
+function mRatio(a,b){const la=a.replace(/[^a-zàâéèêëîïôùûüÿæœ' ]/gi,'');const lb=b.replace(/[^a-zàâéèêëîïôùûüÿæœ' ]/gi,'');let m=0;for(let i=0;i<Math.min(la.length,lb.length);i++)if(la[i]===lb[i])m++;return m/Math.max(lb.length,1);}
+function findAccs(v,ans){return['é','è','ê','à','â','ù','û','ô','î','ï','ç'].filter(a=>ans.includes(a)&&!v.includes(a)).join(' ')||'';}
+
+// COPY TIMER
+function startCopyTimer(){if(copyStarted)return;copyStarted=true;document.getElementById('copyTA').disabled=false;document.getElementById('copyTA').focus();document.getElementById('tcStartBtn').style.display='none';copyTmr=setInterval(()=>{copySecs--;const m=Math.floor(copySecs/60),s=copySecs%60;const td=document.getElementById('tdDisp');td.textContent=m+':'+(s<10?'0':'')+s;if(copySecs<=30)td.classList.add('urgent');if(copySecs<=0){clearInterval(copyTmr);document.getElementById('copyTA').disabled=true;['checkCopyBtn','readCopyBtn','copRec'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='flex';});document.getElementById('copPb').style.display='flex';showCoach("⏱️ Time's up! Click ✅ to check your copy.",5000);}},1000);}
+function updateCopyWC(){const t=document.getElementById('copyTA').value.trim();document.getElementById('copyWC').textContent=(t?t.split(/\s+/).filter(w=>w.length>0).length:0)+' words';}
+function checkCopyTask(){const para=document.getElementById('copyPara').textContent;const val=document.getElementById('copyTA').value;const ratio=mRatio(val,para)*100;const miss=['é','è','à','ê','û'].filter(a=>para.includes(a)&&!val.includes(a));const fb=document.getElementById('copyFb');fb.style.display='block';fb.style.cssText=ratio>=88?'background:rgba(26,122,80,.1);color:var(--gn)':'background:var(--mgb);color:var(--mg)';let txt=`Accuracy: ${Math.round(ratio)}%. `;if(miss.length)txt+=`Missing accents: <strong>${miss.join(', ')}</strong>. `;txt+=ratio>=88?'✅ Excellent! Your TEF writing accuracy is improving!':'Focus on accented letters and commas before connectors (mais, donc, cependant).';fb.innerHTML=txt;if(ratio>=88)confetti();}
+
+// FREE WRITING + CONNECTOR COUNT
+function countLinks(txt){const low=txt.toLowerCase();return LINKS_WORDS.filter(w=>low.includes(w)).length;}
+function updateFreeWC(){const t=document.getElementById('freeTA').value.trim();const wc=t?t.split(/\s+/).filter(w=>w.length>0).length:0;linkCount=countLinks(t);document.getElementById('freeWC').textContent=wc+' words · '+linkCount+' linking word'+(linkCount!==1?'s':'')+' detected';}
+function renderStarters(){document.getElementById('starterChips').innerHTML=FREE_STARTERS.map(s=>`<div class="starterC" onclick="insertS('${s.replace(/'/g,"\\'")}')">+ ${s}</div>`).join('');}
+function insertS(s){const ta=document.getElementById('freeTA');ta.value+=(ta.value&&!ta.value.endsWith('\n')?'\n':'')+s+' ';ta.focus();updateFreeWC();}
+function clearFree(){document.getElementById('freeTA').value='';document.getElementById('freeWC').textContent='0 words · 0 linking words detected';document.getElementById('freeCoach').classList.remove('show');}
+async function checkFreeWriting(){const txt=document.getElementById('freeTA').value.trim();const wc=txt.split(/\s+/).filter(w=>w.length>0).length;if(wc<20){showCoach('💡 Write at least 7 sentences (about 60+ words) before asking for feedback!',4000);return;}const c=document.getElementById('freeCoach');const ct=document.getElementById('freeCoachTxt');c.classList.add('show');ct.innerHTML='<div class="cfbLoad">👩🏾‍🏫 Coach Linda is reading your story carefully...</div>';document.getElementById('freeSSW').textContent=txt;document.getElementById('freeSS').classList.add('show');linkCount=countLinks(txt);try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:AM,max_tokens:450,messages:[{role:'user',content:`Coach Linda giving a FULL CORRECTION for A0-A1 French student's sequenced story/narrative (${wc} words, ${linkCount} connector words detected): "${txt}". 
+This is a TEF/TCF Canada preparation lesson. Provide: 
+(1) WHAT IS GOOD: Praise specifically what linking words they used, structure, vocabulary. 
+(2) ERRORS (max 3): For each error — quote the wrong phrase, give the CORRECT form, explain WHY it is wrong in simple terms (verb ending, missing accent, wrong connector, wrong word order). Be warm, not harsh.
+(3) ENRICHMENT: Suggest one specific improvement — a connector they didn't use, a structure they could add, a word upgrade.
+(4) TEF SCORE COMMENT: Say how this would likely score on TEF writing for an A1 level (out of 5 informal marks).
+Keep language natural. Keep it natural. Max 7 sentences total. In English.`}]})});const d=await r.json();ct.innerHTML='<p>'+(d.content?.find(c=>c.type==='text')?.text||'Great story!')+'</p>';confetti();}catch(e){ct.innerHTML='<p>Feedback unavailable offline. Check: Are your linking words correct? Are -ER verb endings right? Are accents on é, è, à correct?</p>';}}
+
+// OPEN QUESTIONS
+function renderOpenQs(){document.getElementById('openQs').innerHTML=OPEN_QS.map((q,i)=>`<div style="background:var(--bg3);border:1.5px solid var(--bdr2);border-radius:var(--r);padding:12px;margin-bottom:11px"><div style="font-size:.85rem;font-weight:700;color:var(--txt);margin-bottom:3px;font-family:'Libre Baskerville',serif">${q.q}</div><div style="font-size:.71rem;color:var(--mut);font-style:italic;margin-bottom:7px">${q.en}</div><textarea class="txInp" id="oq${i}" rows="3" placeholder="${q.ph}"></textarea></div>`).join('');}
+async function checkOpenQs(){const txts=OPEN_QS.map((_,i)=>document.getElementById('oq'+i)?.value||'').filter(t=>t.trim().length>5);if(txts.length<2){showCoach('💡 Answer at least 2 open questions before getting feedback!',4000);return;}const c=document.getElementById('openCoach');const ct=document.getElementById('openCoachTxt');c.classList.add('show');ct.innerHTML='<div class="cfbLoad">👩🏾‍🏫 Reading your open answers...</div>';try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:AM,max_tokens:380,messages:[{role:'user',content:`Coach Linda reviewing A0-A1 French student's TEF-style open question answers: "${txts.join(' | ')}". Provide specific warm Socratic feedback: check connector word usage (d'abord, parce que, mais, etc.), verb conjugation, pronoun use, and accent marks. For any error, give the correct form AND explain why in simple terms. End with strong encouragement. Keep language natural. Keep it natural. Max 5 sentences. English.`}]})});const d=await r.json();ct.innerHTML='<p>'+(d.content?.find(c=>c.type==='text')?.text||'Good answers!')+'</p>';confetti();}catch(e){ct.innerHTML='<p>Check: Are you using d\'abord/ensuite correctly? Do your verbs have the right -ER endings? Any missing accents?</p>';}}
+
+// FINAL QUIZ
+function renderFinalQuiz(){document.getElementById('finalQuiz').innerHTML=FINAL_QS.map((q,i)=>`<div class="mcqW"><div style="font-size:.59rem;font-weight:700;color:var(--bl);text-transform:uppercase;margin-bottom:6px;font-family:'Josefin Sans',sans-serif">Q${i+1}</div><div class="mcqQ">${q.q}</div>${q.opts.map((o,j)=>`<div class="mcqO" id="fqo${i}_${j}" onclick="selFQ(${i},${j},${q.ans})"><div style="width:20px;height:20px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:.59rem;font-weight:800;flex-shrink:0;color:var(--mut)">${String.fromCharCode(65+j)}</div>${o}</div>`).join('')}<div class="mcqFb" id="fqf${i}"></div></div>`).join('');}
+function selFQ(qi,oi,ans){if(quizDone[qi]!==undefined)return;quizDone[qi]=oi;const ok=oi===ans;document.querySelectorAll(`[id^="fqo${qi}_"]`).forEach((el,j)=>{el.classList.add('dis');if(j===ans)el.classList.add('co');else if(j===oi&&!ok)el.classList.add('wo');});const fb=document.getElementById('fqf'+qi);if(fb){fb.className='mcqFb show';fb.style.cssText=ok?'background:rgba(26,122,80,.1);color:var(--gn)':'background:var(--mgb);color:var(--mg)';fb.textContent=ok?'✅ Correct!':'💡 Review the linking words and adverb sections.';}if(ok)confetti();}
+function resetQuiz(){quizDone={};renderFinalQuiz();document.getElementById('quizSc').classList.remove('show');document.getElementById('gate7').classList.remove('show');}
+function renderRefl(){document.getElementById('reflQs').innerHTML=[{id:'r1',q:'Which linking word was hardest for you today and why?',ph:'The hardest was... because...'},{id:'r2',q:'Write one TEF-style sentence using parce que and d\'abord.',ph:'D\'abord, je... parce que...'},{id:'r3',q:'How will linking words change your TEF/TCF Canada score?',ph:'Linking words will help me because...'}].map(q=>`<div style="background:var(--bg3);border:1.5px solid var(--bdr2);border-radius:var(--r);padding:12px;margin-bottom:10px"><div style="font-size:.82rem;font-weight:700;color:var(--txt);margin-bottom:6px;line-height:1.5">${q.q} <span style="font-size:.69rem;color:var(--mut);font-weight:400">(optional)</span></div><textarea class="txInp" id="${q.id}" rows="2" placeholder="${q.ph}"></textarea></div>`).join('');}
+
+// COMPLETE
+function completeLesson(){const tot=FINAL_QS.filter((q,i)=>quizDone[i]===q.ans).length;const qs=Math.round((tot/FINAL_QS.length)*100);document.getElementById('quizScN').textContent=tot+'/'+FINAL_QS.length;document.getElementById('quizScLbl').textContent=qs>=90?'🔥 Excellent — TEF-ready!':qs>=70?'👏 Très bien!':'Review connectors and retry.';document.getElementById('quizSc').classList.add('show');if(qs<70){document.getElementById('gate7').classList.add('show');return;}const fw=(document.getElementById('copyTA')?.value||'').split(/\s+/).filter(w=>w).length;const fw2=(document.getElementById('freeTA')?.value||'').split(/\s+/).filter(w=>w).length;linkCount=countLinks((document.getElementById('freeTA')?.value||''));document.getElementById('stWords').textContent=fw+fw2;document.getElementById('stQuiz').textContent=qs+'%';document.getElementById('stSpk').textContent=spkN;document.getElementById('stLinks').textContent=linkCount;document.getElementById('stMs').textContent=mS||'?';document.getElementById('stMe').textContent=mE||'?';document.querySelectorAll('.sec').forEach(s=>s.classList.remove('show'));document.getElementById('compSc').style.display='block';window.scrollTo({top:0,behavior:'smooth'});confetti();setTimeout(confetti,900);showCoach('🔗 Day 12 complete! You can now link ideas, sequence events, and tell stories in French. TEF Canada, here we come!',12000);saveAT(fw+fw2,qs);}
+async function saveAT(wc,qs){const now=new Date().toISOString();try{await postAT(AT_L,{studentName:sN,studentEmail:sE,lessonNumber:12,lessonTopic:"Connecteurs - Adverbes - Narration - TEF/TCF Canada",submissionText:(document.getElementById('r2')?.value||document.getElementById('freeTA')?.value||'').substring(0,600),wordsWritten:wc,writingScore:qs,vocabularyScore:Math.round(storySc),grammarScore:qs,submittedAt:now});await postAT(AT_S,{studentName:sN,studentEmail:sE,speechTranscript:'Jour12 Narration: '+MIRROR_SENTS.slice(0,2).join(' | '),wordsSpoken:spkN*8,uniqueVocabularyCount:spkN*5,grammarComplexityLevel:'A1',grammarAccuracyScore:qs,fluencyRating:Math.min(10,spkN),confidenceRating:Math.min(10,spkN+2),submittedAt:now});await postAT(AT_R,{studentName:sN,studentEmail:sE,whatFeltHardToday:document.getElementById('r1')?.value||'—',biggestWin:'Quiz:'+qs+'% Story:'+storySc+'% Links:'+linkCount,whatSurprisedYouToday:document.getElementById('r2')?.value||'—',motivationLevel:mE==='🔥'?10:mE==='😄'?8:mE==='🙂'?6:mE==='😐'?4:3,submittedAt:now});showToast('✅ Progress saved!');document.getElementById('saveCon').style.display='block';}catch(e){localStorage.setItem('ffl_d12_'+sE,JSON.stringify({sN,sE,qs,ts:new Date().toISOString()}));}}
+async function postAT(t,f){const r=await fetch('https://api.airtable.com/v0/'+AT_BASE+'/'+encodeURIComponent(t),{method:'POST',headers:{'Authorization':'Bearer '+AT_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({fields:f})});if(!r.ok)throw new Error();return r.json();}
+
+// COACH, TOAST, CONFETTI, DICT
+function showCoach(msg,dur){document.getElementById('cbTxt').textContent=msg;document.getElementById('cb').classList.add('show');if(cTmr)clearTimeout(cTmr);if(dur>0)cTmr=setTimeout(()=>document.getElementById('cb').classList.remove('show'),dur);}
+function toggleCoach(){const msgs=["TEF TIP: Use at least 3 different connectors in every written task — you get a 'cohérence' mark for linking words!","'Parce que' vs 'car': both mean 'because'. Parce que is neutral. Car is more formal and literary.","'D'abord' literally means 'from the start'. Think of it as 'first and foremost'!","Adverbs like 'souvent', 'toujours', 'jamais' go AFTER the conjugated verb in French!","'Cependant' = sophisticated version of 'mais'. Using it in TEF writing = bonus style points!","In French storytelling, connectors are like road signs — they guide the reader through your text!","'Donc' signals a logical consequence. 'Je suis fatigué, donc je me couche.' Perfect TEF sentence structure!","The 5 magic sequencers: d'abord, ensuite, puis, après, enfin. Master these and tell any story in French!"];document.getElementById('cb').classList.contains('show')?document.getElementById('cb').classList.remove('show'):showCoach(msgs[Math.floor(Math.random()*msgs.length)],8000);}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',4000);}
+function confetti(){const box=document.getElementById('cfB');box.style.display='block';box.innerHTML='';['#2C6BAD','#B5265A','#C07000','#1A7A50','#6B2FA0','#4A8FD4','#D44A7F'].forEach(col=>{for(let i=0;i<7;i++){const cf=document.createElement('div');cf.className='cf';cf.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*15}%;background:${col};animation-delay:${Math.random()*.8}s;animation-duration:${1.5+Math.random()}s`;box.appendChild(cf);}});setTimeout(()=>{box.style.display='none';box.innerHTML='';},2800);}
+function openDict(){document.getElementById('dictP').classList.add('open');setTimeout(()=>document.getElementById('dpW').focus(),280);}
+function closeDict(){document.getElementById('dictP').classList.remove('open');}
+function dpLookup(){const w=document.getElementById('dpW').value.trim();if(!w)return;const enc=encodeURIComponent(w);document.getElementById('dpLks').innerHTML=`<div class="dpLk" onclick="window.open('https://context.reverso.net/translation/french-english/${enc}','rv','width=960,height=640,scrollbars=yes')">🔍 Reverso</div><div class="dpLk" onclick="window.open('https://www.wordreference.com/fren/${enc}','wr','width=900,height=620,scrollbars=yes')">📖 WordRef</div><div class="dpLk" onclick="window.open('https://fr.wiktionary.org/wiki/${enc}','wk','width=860,height=600,scrollbars=yes')">📚 Wiktionnaire</div>`;spk(w,null);}
+
+// BUILD ALL
+function buildUI(){buildDots();buildPS();renderProfCards();renderProfQuiz();renderChunks();renderChunkQuiz();renderMirror();renderInstrs();renderReorder();renderSeqBuilder();renderTimeAdvCards();renderPlaceAdvCards();renderAdvEx();renderStoryQs();renderDictation();renderStarters();renderFinalQuiz();renderOpenQs();renderRefl();updProg();}
+document.addEventListener('DOMContentLoaded',()=>{document.getElementById('dpW')?.addEventListener('keydown',e=>{if(e.key==='Enter')dpLookup();});});
+</script></body></html>
